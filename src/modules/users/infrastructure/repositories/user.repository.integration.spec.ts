@@ -23,7 +23,10 @@ describe("Test User Repository Integration. ", () => {
     });
 
     beforeEach(async () => {
-        await sequelize.query("TRUNCATE TABLE \"driverLicense\", \"users\" CASCADE");
+        await sequelize.query(`
+    TRUNCATE TABLE "driverLicense", "users"
+    RESTART IDENTITY CASCADE
+`);
 
         user = recreateUser();
         userRepository = new UserRepository(UserModel, DriverLicenseModel, sequelize);

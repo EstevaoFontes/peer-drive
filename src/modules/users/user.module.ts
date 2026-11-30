@@ -47,13 +47,20 @@ import { DatabaseModule } from "../core/infrastructure/database/database.module.
 import { MailModule } from "../core/infrastructure/email/mail.module.js";
 import { RedisModule } from "../core/infrastructure/cache/redis.module.js";
 import { UserPersistenceModule } from "./infrastructure/UserPersistence.module.js";
+import { JwtModule } from "@nestjs/jwt";
 
 @Module({
     imports: [
         DatabaseModule,
         MailModule,
         RedisModule,
-        UserPersistenceModule
+        UserPersistenceModule,
+        JwtModule.register({
+            secret: process.env.JWT_SECRET,
+            signOptions: {
+                expiresIn: Number(process.env.JWT_EXPIRES_IN)
+            }
+        })
     ],
 
     controllers: [

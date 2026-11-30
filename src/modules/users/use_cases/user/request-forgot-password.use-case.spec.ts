@@ -85,7 +85,7 @@ describe("Test Request Forgot password.", () => {
 
         expect(codeGeneratorServiceMock.generate).toHaveBeenCalledTimes(1);
 
-        expect(passwordCacheMock.save).toHaveBeenCalledWith("123456", input.email, 300);
+        expect(passwordCacheMock.save).toHaveBeenCalledWith("123456", input.email);
         expect(passwordCacheMock.save).toHaveBeenCalledTimes(1);
 
         expect(mailServiceMock.send).toHaveBeenCalledWith(

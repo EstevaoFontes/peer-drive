@@ -38,7 +38,7 @@ export class RequestForgotPasswordUseCase implements IRequestForgotPasswordUseCa
 
         const code = this.codeGenerator.generate();
 
-        await this.passwordCacheService.save(code, input.email, 300);
+        await this.passwordCacheService.save(code, input.email);
 
         await this.mailService.send(
             input.email,
