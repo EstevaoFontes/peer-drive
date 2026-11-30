@@ -1,6 +1,6 @@
 export interface IPasswordCacheService {
 
-    save(email: string, code: string, timeStampInSeconds: number): Promise<void>
+    save(email: string, code: string): Promise<void>
 
     consumeCode(code: string): Promise<{ email: string } | null>
 }

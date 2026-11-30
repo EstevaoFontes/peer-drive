@@ -16,7 +16,7 @@ export class TokenGeneratorService implements ITokenService {
         try {
             return await this.jwtService.signAsync(createToken);
 
-        } catch {
+        } catch{
             return null;
         }
     }

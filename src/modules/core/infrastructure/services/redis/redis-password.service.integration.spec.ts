@@ -1,6 +1,7 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { RedisPasswordCache } from "./redis-password.service.js";
 import { createClient, type RedisClientType } from "redis";
+import { ConfigService } from "@nestjs/config";
 
 
 describe("Test service Redis Cache password.", () => {
@@ -19,7 +20,11 @@ describe("Test service Redis Cache password.", () => {
 
         await redis.connect();
 
-        redisPasswordCache = new RedisPasswordCache(redis);
+        const configService = new ConfigService({
+            PASSWORD_RECOVERY_TTL: "2",
+        });
+
+        redisPasswordCache = new RedisPasswordCache(redis, configService);
     });
 
     afterAll(async () => {
@@ -31,12 +36,12 @@ describe("Test service Redis Cache password.", () => {
 
     it("Should save data in cache.", async () => {
 
-        await redisPasswordCache.save("123456", "john@gmail.com", 300);
+        await redisPasswordCache.save("123456", "john@gmail.com");
 
         const payload = await redis.get("forgot-password:123456");
 
         expect(payload).not.toBeNull();
-        
+
         expect(JSON.parse(payload!)).toEqual({
             email: "john@gmail.com"
         });
@@ -45,7 +50,7 @@ describe("Test service Redis Cache password.", () => {
 
     it("Should Consume Code in Cache.", async () => {
 
-        await redisPasswordCache.save("123456", "john@gmail.com", 300);
+        await redisPasswordCache.save("123456", "john@gmail.com");
 
         const payload = await redisPasswordCache.consumeCode("123456");
 
@@ -60,7 +65,7 @@ describe("Test service Redis Cache password.", () => {
 
     it("Should Consume Code in Cache and input wrong code.", async () => {
 
-        await redisPasswordCache.save("123456", "john@gmail.com", 300);
+        await redisPasswordCache.save("123456", "john@gmail.com");
 
         const payload = await redisPasswordCache.consumeCode("456779");
 
@@ -73,9 +78,9 @@ describe("Test service Redis Cache password.", () => {
 
     it("Should Consume Code in Cache and code expired.", async () => {
 
-        await redisPasswordCache.save("123456", "john@gmail.com", 1);
+        await redisPasswordCache.save("123456", "john@gmail.com");
 
-        await new Promise(resolve => setTimeout(resolve, 1100));
+        await new Promise(resolve => setTimeout(resolve, 2200));
 
         const payload = await redisPasswordCache.consumeCode("123456");
 
