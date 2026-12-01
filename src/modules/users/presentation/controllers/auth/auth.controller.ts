@@ -1,4 +1,5 @@
-import { Controller, Post, Body, BadRequestException, Inject, HttpCode, HttpStatus } from "@nestjs/common";
+import { Controller, Post, Body, Res, BadRequestException, Inject, HttpCode, HttpStatus } from "@nestjs/common";
+import type { Response } from "express";
 // SCHEMAS
 import { loginUserSchema } from "../../schemas/user/login-user.schemas.js";
 import { requestForgotPasswordSchema } from "../../schemas/user/request-forgot-password.schema.js";
@@ -7,11 +8,6 @@ import { confirmForgotPasswordSchema } from "../../schemas/user/confirm-forgot-p
 import { type ILoginUserUseCase, LOGIN_USER_USE_CASE_TOKEN } from "../../interfaces/login-user-use-case.interface.js";
 import { type IRequestForgotPasswordUseCase, REQUEST_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/request-forgot-password.interface.js";
 import { type IConfirmForgotPasswordUseCase, CONFIRM_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/confirm-forgot-password.interface.js";
-
-
-interface LoginOutPutDTO {
-    accessToken: string
-}
 
 
 @Controller("auth")
@@ -30,7 +26,7 @@ export class AuthController {
 
     @Post("login")
     @HttpCode(HttpStatus.OK)
-    async login(@Body() body: unknown): Promise<LoginOutPutDTO> {
+    async login(@Body() body: unknown,  @Res({ passthrough: true }) response: Response): Promise<void> {
 
         const result = loginUserSchema.safeParse(body);
 
@@ -38,7 +34,15 @@ export class AuthController {
             throw new BadRequestException(result.error.issues[0].message);
         }
 
-        return this.loginUserUseCase.execute(result.data);
+        const { accessToken } = await this.loginUserUseCase.execute(result.data);
+
+        response.cookie("access_token", accessToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+            path: "/"
+        });
     }
 
 

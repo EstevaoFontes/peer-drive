@@ -1,21 +1,24 @@
 import { describe, it, vi, expect, beforeEach, type Mocked } from "vitest";
+import type { Response } from "express";
 // CONTROLLER
 import { AuthController } from "./auth.controller.js";
 // INTERFACE
 import { ILoginUserUseCase } from "../../interfaces/login-user-use-case.interface.js";
-import { IForgotPasswordUseCase } from "../../interfaces/request-forgot-password.interface.js";
+import { IRequestForgotPasswordUseCase } from "../../interfaces/request-forgot-password.interface.js";
 import { IConfirmForgotPasswordUseCase } from "../../interfaces/confirm-forgot-password.interface.js";
 
 describe("Test Controller Auth User.", () => {
 
     type LoginUserUseCaseMock = Mocked<ILoginUserUseCase>;
-    type ForgotPasswordUseCase = Mocked<IForgotPasswordUseCase>;
+    type ForgotPasswordUseCase = Mocked<IRequestForgotPasswordUseCase>;
     type ConfirmForgotPasswordUseCase = Mocked<IConfirmForgotPasswordUseCase>;
+    type ResponseMock = Mocked<Response>;
 
     let loginUserUseCaseMock: LoginUserUseCaseMock;
     let forgotPasswordUseCaseMock: ForgotPasswordUseCase;
     let confirmForgotPasswordUseCaseMock: ConfirmForgotPasswordUseCase;
     let controller: AuthController;
+    let responseMock: ResponseMock;
 
     const login = {
         email: "john@gmail.com",
@@ -46,6 +49,10 @@ describe("Test Controller Auth User.", () => {
             execute: vi.fn()
         };
 
+        responseMock = {
+            cookie: vi.fn()
+        } as unknown as ResponseMock;
+
         controller = new AuthController(
             loginUserUseCaseMock,
             forgotPasswordUseCaseMock,
@@ -62,14 +69,19 @@ describe("Test Controller Auth User.", () => {
             });
 
 
-            const response = await controller.login(login);
+            await controller.login(login, responseMock);
 
 
             expect(loginUserUseCaseMock.execute).toHaveBeenCalledWith(login);
 
-            expect(response).toEqual({
-                accessToken: "abs-asd-544"
-            });
+            expect(responseMock.cookie).toHaveBeenCalledWith(
+                "access_token",
+                "abs-asd-544",
+                expect.objectContaining({
+                    httpOnly: true,
+                    sameSite: "lax"
+                })
+            );
         });
 
         it("Should reject an invalid Email.", async () => {
@@ -79,7 +91,7 @@ describe("Test Controller Auth User.", () => {
                 email: "johngmail.com"
             };
 
-            await expect(controller.login(emailInvalid)).rejects.toThrow("Formato de Email inválido.");
+            await expect(controller.login(emailInvalid, responseMock)).rejects.toThrow("Formato de Email inválido.");
 
             expect(loginUserUseCaseMock.execute).not.toHaveBeenCalled();
         });
@@ -91,7 +103,7 @@ describe("Test Controller Auth User.", () => {
                 password: ""
             };
 
-            await expect(controller.login(passInvalid)).rejects.toThrow("Informa a senha");
+            await expect(controller.login(passInvalid, responseMock)).rejects.toThrow("Informa a senha");
 
             expect(loginUserUseCaseMock.execute).not.toHaveBeenCalled();
         });

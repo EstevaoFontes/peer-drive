@@ -1,10 +1,10 @@
-
 import { Test, TestingModule } from "@nestjs/testing";
 import { INestApplication } from "@nestjs/common";
 import request from "supertest";
 import { AppModule } from "../src/app.module.js";
 import { createTestUser } from "./helpers/create-user.helper.js";
 import { getRecoveryCodeFromMailpit } from "./helpers/mailpit.helper.js";
+import { sequelize } from "../src/modules/core/infrastructure/database/sequelize.js";
 
 describe("Auth Controller (e2e)", () => {
     let app: INestApplication;
@@ -19,12 +19,20 @@ describe("Auth Controller (e2e)", () => {
     });
 
     afterAll(async () => {
-        await app.close();
+        try {
+            await sequelize.query(`
+            TRUNCATE TABLE "driverLicense", "users"
+            RESTART IDENTITY CASCADE;
+        `);
+        } finally {
+            await app.close();
+        }
     });
 
     describe("Login user test e2e.", () => {
 
         it("Should authorization login user.", async () => {
+
             const user = await createTestUser(app);
 
             const response = await request(app.getHttpServer())
@@ -35,8 +43,13 @@ describe("Auth Controller (e2e)", () => {
                 });
 
             expect(response.status).toBe(200);
-            expect(response.body.accessToken).toBeDefined();
-            expect(typeof response.body.accessToken).toBe("string");
+
+            const cookies = response.headers["set-cookie"] as unknown as string[];
+
+            expect(
+                cookies.some(cookie => cookie.startsWith("access_token="))
+            ).toBe(true);
+
         });
 
         it("Should reject login if password is wrong.", async () => {
