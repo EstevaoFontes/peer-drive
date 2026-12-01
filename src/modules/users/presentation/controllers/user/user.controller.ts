@@ -163,6 +163,7 @@ export class UserController {
 
         return { message: "The user has been successfully deleted." };
     }
+    
 
     @Post("request-email")
     @HttpCode(HttpStatus.OK)
@@ -184,6 +185,7 @@ export class UserController {
 
         return { message: "A confirmation code has been sent to the new email address." };
     }
+
 
     @Patch("confirm-email")
     async confirmEmail(@Body() body: unknown, @Req() request: Request): Promise<{ message: string }> {
