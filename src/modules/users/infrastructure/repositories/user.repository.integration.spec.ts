@@ -215,24 +215,64 @@ describe("Test User Repository Integration. ", () => {
 
     });
 
-    it("Should delete user in database and return true.", async () => {
 
-        await userRepository.create(user);
+    describe("Test Delete User.", () => {
 
-        const deleteUser = await userRepository.delete(user.id.value);
+        it("Should delete user in database and return true.", async () => {
 
-        const isDeleted = await UserModel.findByPk(user.id.value);
+            await userRepository.create(user);
 
-        expect(deleteUser).toBe(true);
-        expect(isDeleted).toBeNull();
+            const deleteUser = await userRepository.delete(user.id.value);
+
+            const isDeleted = await UserModel.findByPk(user.id.value);
+
+            expect(deleteUser).toBe(true);
+            expect(isDeleted).toBeNull();
+        });
+
+        it("Should delete user and not find user in database and return false. ", async () => {
+
+            const deleteUser = await userRepository.delete("9b364195-9378-40d2-a763-d08e1e3c6742");
+
+            expect(deleteUser).toBe(false);
+        });
     });
 
-    it("Should delete user and not find user in database and return false. ", async () => {
 
-        const deleteUser = await userRepository.delete("9b364195-9378-40d2-a763-d08e1e3c6742");
+    describe("Test Delete Driver License.", () => {
 
-        expect(deleteUser).toBe(false);
+        it("Should delete Driver License in database and return true.", async () => {
+
+            await userRepository.create(user);
+
+            user.addDriverLicense({
+                registration: "123456789",
+                category: DriveLicenseCategory.AC,
+                firstLicenseDate: new Date(2020, 2, 10),
+                expirationDate: new Date(2032, 2, 10),
+            });
+
+            await userRepository.update(user);
+
+            const deleted = await userRepository.deleteDriverLicense(user.id.value);
+
+            const driverLicense = await userRepository.findByIdWithDriverLicense(user.id.value);
+
+            expect(deleted).toBe(true);
+            expect(driverLicense?.driverLicense).toBeNull();
+        });
+
+        it("Should try Delete Driver License and return false.", async () => {
+
+             await userRepository.create(user);
+
+            const deleted = await userRepository.deleteDriverLicense(user.id.value);
+
+            expect(deleted).toBe(false);
+        });
+        
     });
+
 
 
 });
