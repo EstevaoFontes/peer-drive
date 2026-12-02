@@ -5,7 +5,7 @@ import { type ICodeGeneratorService, CODE_GENERATOR_SERVICE_TOKEN } from "../../
 import { type IMailChangeCacheService, MAIL_CHANGE_CACHE_TOKEN } from "../../../core/services/mail-change-cache-service.interface.js";
 import { Inject, Injectable, BadRequestException, UnauthorizedException, ConflictException } from "@nestjs/common";
 import { changeEmailTemplate } from "../../../core/infrastructure/email/change-email-template.js";
-import { IRequestChangeEmailUseCase } from "../../presentation/interfaces/request-change-email.interface.js";
+import { IRequestChangeEmailUseCase } from "../../presentation/interfaces/user/request-change-email.interface.js";
 
 
 export interface IUpdateEmailDTO {

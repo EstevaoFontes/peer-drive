@@ -2,8 +2,9 @@ import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Inject, Injectable, UnauthorizedException, NotFoundException } from "@nestjs/common";
 import { DriveLicenseCategory } from "../../domain/enums/driver-license-category.enum.js";
+import { IGetDriverLicenseUseCase } from "../../presentation/interfaces/driver-license/get-driver-license-use-case.interface.js";
 
-interface GetDriverLicenseExitDTO {
+export interface GetDriverLicenseOutPutDTO {
     readonly registration: string
     readonly category: DriveLicenseCategory
     readonly firstLicenseDate: Date,
@@ -12,7 +13,7 @@ interface GetDriverLicenseExitDTO {
 
 
 @Injectable()
-export class GetDriverLicenseDataUseCase {
+export class GetDriverLicenseDataUseCase implements IGetDriverLicenseUseCase {
     constructor(
         @Inject(TOKEN_SERVICE_TOKEN)
         private readonly tokenService: ITokenService,
@@ -21,7 +22,7 @@ export class GetDriverLicenseDataUseCase {
         private readonly userRepository: IUserRepository
     ) { }
 
-    async execute(token: string): Promise<GetDriverLicenseExitDTO | null> {
+    async execute(token: string): Promise<GetDriverLicenseOutPutDTO | null> {
 
         const payload = await this.tokenService.verify(token);
 

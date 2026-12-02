@@ -21,14 +21,14 @@ import { changePasswordSchema } from "../../schemas/user/change-password.schema.
 import { requestEmailChangeSchema } from "../../schemas/user/request-email-change.schema.js";
 import { confirmEmailChangeSchema } from "../../schemas/user/confirm-email-change.schema.js";
 // INTERFACE
-import { type ICreateUserUseCase, CREATE_USER_USE_CASE_TOKEN } from "../../interfaces/create-user.interface.js";
-import { type IChangeNameUseCase, CHANGE_NAME_USE_CASE_TOKEN } from "../../interfaces/change-name-use-case.interface.js";
-import { type IChangePhoneNumberUseCase, CHANGE_PHONE_NUMBER_USE_CASE_TOKEN } from "../../interfaces/change-phone-number.interface.js";
-import { type IChangePasswordUseCase, CHANGE_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/change-password-use-case.interface.js";
-import { type IGetUserUseCase, GET_USER_USE_CASE_TOKEN } from "../../interfaces/get-user-use-case.interface.js";
-import { type IDeleteUserUseCase, DELETE_USER_USE_CASE_TOKEN } from "../../interfaces/delete-user-use-case.interface.js";
-import { type IRequestChangeEmailUseCase, REQUEST_CHANGE_EMAIL_USE_CASE_TOKEN } from "../../interfaces/request-change-email.interface.js";
-import { type IConfirmEmailChangeUseCase, CONFIRM_EMAIL_CHANGE_USE_CASE_TOKEN } from "../../interfaces/confirm-email.interface.js";
+import { type ICreateUserUseCase, CREATE_USER_USE_CASE_TOKEN } from "../../interfaces/user/create-user.interface.js";
+import { type IChangeNameUseCase, CHANGE_NAME_USE_CASE_TOKEN } from "../../interfaces/user/change-name-use-case.interface.js";
+import { type IChangePhoneNumberUseCase, CHANGE_PHONE_NUMBER_USE_CASE_TOKEN } from "../../interfaces/user/change-phone-number.interface.js";
+import { type IChangePasswordUseCase, CHANGE_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/user/change-password-use-case.interface.js";
+import { type IGetUserUseCase, GET_USER_USE_CASE_TOKEN } from "../../interfaces/user/get-user-use-case.interface.js";
+import { type IDeleteUserUseCase, DELETE_USER_USE_CASE_TOKEN } from "../../interfaces/user/delete-user-use-case.interface.js";
+import { type IRequestChangeEmailUseCase, REQUEST_CHANGE_EMAIL_USE_CASE_TOKEN } from "../../interfaces/user/request-change-email.interface.js";
+import { type IConfirmEmailChangeUseCase, CONFIRM_EMAIL_CHANGE_USE_CASE_TOKEN } from "../../interfaces/user/confirm-email.interface.js";
 // DTO
 import type { GetUserOutPutDTO } from "../../../use_cases/user/get-user-data.use-case.js";
 

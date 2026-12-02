@@ -2,7 +2,7 @@ import { type IHashService, HASH_SERVICE_TOKEN } from "../../../core/services/pa
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
 import { Injectable, Inject, BadRequestException, InternalServerErrorException } from "@nestjs/common";
-import { ILoginUserUseCase } from "../../presentation/interfaces/login-user-use-case.interface.js";
+import { ILoginUserUseCase } from "../../presentation/interfaces/user/login-user-use-case.interface.js";
 
 export interface UserLoginDTO {
     email: string

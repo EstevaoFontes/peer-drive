@@ -1,4 +1,4 @@
-import type { ConfirmForgotPasswordDTO } from "../../use_cases/user/confirm-forgot-password.use-case.js";
+import type { ConfirmForgotPasswordDTO } from "../../../use_cases/user/confirm-forgot-password.use-case.js";
 
 export interface IConfirmForgotPasswordUseCase {
     execute(input: ConfirmForgotPasswordDTO): Promise<void>

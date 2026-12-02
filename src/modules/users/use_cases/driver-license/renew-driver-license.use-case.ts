@@ -1,14 +1,15 @@
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Injectable, Inject, UnauthorizedException, NotFoundException } from "@nestjs/common";
+import { IRenewDriverLicenseUseCase } from "../../presentation/interfaces/driver-license/renew-driver-license-use-case.interface.js";
 
-interface RenewDriverLicenseDTO {
+export interface RenewDriverLicenseDTO {
     readonly expirationDate: Date
 }
 
 
 @Injectable()
-export class RenewDriverLicenseUseCase {
+export class RenewDriverLicenseUseCase implements IRenewDriverLicenseUseCase {
     constructor(
         @Inject(TOKEN_SERVICE_TOKEN)
         private readonly tokenService: ITokenService,

@@ -2,8 +2,9 @@ import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Injectable, Inject, UnauthorizedException, NotFoundException } from "@nestjs/common";
 import { DriveLicenseCategory } from "../../domain/enums/driver-license-category.enum.js";
+import { ICreateDriverLicenseUsecase } from "../../presentation/interfaces/driver-license/create-driver-license-use-case.interface.js";
 
-interface CreateDriverLicenseDTO {
+export interface CreateDriverLicenseDTO {
     registration: string
     category: DriveLicenseCategory
     firstLicenseDate: Date,
@@ -11,7 +12,7 @@ interface CreateDriverLicenseDTO {
 }
 
 @Injectable()
-export class CreateDriverLicenseUseCase {
+export class CreateDriverLicenseUseCase implements ICreateDriverLicenseUsecase {
     constructor(
         @Inject(TOKEN_SERVICE_TOKEN)
         private readonly tokenService: ITokenService,

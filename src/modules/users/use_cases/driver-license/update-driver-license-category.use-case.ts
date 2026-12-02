@@ -2,13 +2,14 @@ import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Injectable, Inject, UnauthorizedException, NotFoundException } from "@nestjs/common";
 import { DriveLicenseCategory } from "../../domain/enums/driver-license-category.enum.js";
+import { IUpdateDriverLicenseCategoryUseCase } from "../../presentation/interfaces/driver-license/update-driver-license-category-use-case.interface.js";
 
-interface UpdateDriverLicenseCategoryDTO {
+export interface UpdateDriverLicenseCategoryDTO {
     readonly category: DriveLicenseCategory
 }
 
 @Injectable()
-export class UpdateDriverLicenseCategoryUseCase {
+export class UpdateDriverLicenseCategoryUseCase implements IUpdateDriverLicenseCategoryUseCase {
     constructor(
         @Inject(TOKEN_SERVICE_TOKEN)
         private readonly tokenService: ITokenService,

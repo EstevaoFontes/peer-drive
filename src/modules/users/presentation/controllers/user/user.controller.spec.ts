@@ -3,14 +3,14 @@ import type { Request } from "express";
 // CONTROLLER
 import { UserController } from "./user.controller.js";
 // INTERFACE
-import { ICreateUserUseCase } from "../../interfaces/create-user.interface.js";
-import { IChangeNameUseCase } from "../../interfaces/change-name-use-case.interface.js";
-import { IChangePhoneNumberUseCase } from "../../interfaces/change-phone-number.interface.js";
-import { IChangePasswordUseCase } from "../../interfaces/change-password-use-case.interface.js";
-import { IGetUserUseCase } from "../../interfaces/get-user-use-case.interface.js";
-import { IDeleteUserUseCase } from "../../interfaces/delete-user-use-case.interface.js";
-import { IRequestChangeEmailUseCase } from "../../interfaces/request-change-email.interface.js";
-import { IConfirmEmailChangeUseCase } from "../../interfaces/confirm-email.interface.js";
+import { ICreateUserUseCase } from "../../interfaces/user/create-user.interface.js";
+import { IChangeNameUseCase } from "../../interfaces/user/change-name-use-case.interface.js";
+import { IChangePhoneNumberUseCase } from "../../interfaces/user/change-phone-number.interface.js";
+import { IChangePasswordUseCase } from "../../interfaces/user/change-password-use-case.interface.js";
+import { IGetUserUseCase } from "../../interfaces/user/get-user-use-case.interface.js";
+import { IDeleteUserUseCase } from "../../interfaces/user/delete-user-use-case.interface.js";
+import { IRequestChangeEmailUseCase } from "../../interfaces/user/request-change-email.interface.js";
+import { IConfirmEmailChangeUseCase } from "../../interfaces/user/confirm-email.interface.js";
 
 import { UnauthorizedException } from "@nestjs/common";
 
