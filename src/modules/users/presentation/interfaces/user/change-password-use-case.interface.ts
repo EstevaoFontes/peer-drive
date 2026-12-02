@@ -1,4 +1,4 @@
-import type { IChangePasswordDTO } from "../../use_cases/user/change-password.use-case.js";
+import type { IChangePasswordDTO } from "../../../use_cases/user/change-password.use-case.js";
 
 export interface IChangePasswordUseCase {
     execute(token: string, input: IChangePasswordDTO): Promise<void>

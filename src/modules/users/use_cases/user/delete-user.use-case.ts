@@ -1,7 +1,7 @@
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Inject, Injectable, UnauthorizedException, NotFoundException } from "@nestjs/common";
-import { IDeleteUserUseCase } from "../../presentation/interfaces/delete-user-use-case.interface.js";
+import { IDeleteUserUseCase } from "../../presentation/interfaces/user/delete-user-use-case.interface.js";
 
 @Injectable()
 export class DeleteUserUseCase implements IDeleteUserUseCase {

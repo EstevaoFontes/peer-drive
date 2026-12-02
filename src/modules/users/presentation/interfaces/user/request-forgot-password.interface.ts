@@ -1,4 +1,4 @@
-import type { IForgotPasswordDTO } from "../../use_cases/user/request-forgot-password.use-case.js";
+import type { IForgotPasswordDTO } from "../../../use_cases/user/request-forgot-password.use-case.js";
 
 export interface IRequestForgotPasswordUseCase {
     execute(input: IForgotPasswordDTO): Promise<void>

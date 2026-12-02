@@ -1,4 +1,4 @@
-import { IUpdateEmailDTO } from "../../use_cases/user/request-email-change.use-case.js";
+import { IUpdateEmailDTO } from "../../../use_cases/user/request-email-change.use-case.js";
 
 export interface IRequestChangeEmailUseCase{
     execute(token: string, input: IUpdateEmailDTO): Promise<void>

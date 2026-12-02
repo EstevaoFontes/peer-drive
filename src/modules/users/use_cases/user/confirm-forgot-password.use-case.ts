@@ -2,7 +2,7 @@ import { type IPasswordCacheService, PASSWORD_CACHE_SERVICE_TOKEN } from "../../
 import { type IHashService, HASH_SERVICE_TOKEN } from "../../../core/services/password-hash-service.interface.js";
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Injectable, Inject, BadRequestException, NotFoundException } from "@nestjs/common";
-import { IConfirmForgotPasswordUseCase } from "../../presentation/interfaces/confirm-forgot-password.interface.js";
+import { IConfirmForgotPasswordUseCase } from "../../presentation/interfaces/user/confirm-forgot-password.interface.js";
 
 export interface ConfirmForgotPasswordDTO {
     code: string

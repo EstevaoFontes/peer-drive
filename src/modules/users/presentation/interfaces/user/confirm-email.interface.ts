@@ -1,4 +1,4 @@
-import { confirmEmailChangeDTO } from "../../use_cases/user/confirm-email-change.use-case.js";
+import { confirmEmailChangeDTO } from "../../../use_cases/user/confirm-email-change.use-case.js";
 
 export interface IConfirmEmailChangeUseCase {
     execute(token: string, input: confirmEmailChangeDTO): Promise<void>

@@ -15,17 +15,17 @@ import { GetUserDataUseCase } from "./use_cases/user/get-user-data.use-case.js";
 import { DeleteUserUseCase } from "./use_cases/user/delete-user.use-case.js";
 import { LoginUserUseCase } from "./use_cases/user/login.use-case.js";
 // INTERFACE USE CASE PROVIDERS TOKENS
-import { CREATE_USER_USE_CASE_TOKEN } from "./presentation/interfaces/create-user.interface.js";
-import { CHANGE_NAME_USE_CASE_TOKEN } from "./presentation/interfaces/change-name-use-case.interface.js";
-import { CHANGE_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/change-password-use-case.interface.js";
-import { CHANGE_PHONE_NUMBER_USE_CASE_TOKEN } from "./presentation/interfaces/change-phone-number.interface.js";
-import { REQUEST_CHANGE_EMAIL_USE_CASE_TOKEN } from "./presentation/interfaces/request-change-email.interface.js";
-import { CONFIRM_EMAIL_CHANGE_USE_CASE_TOKEN } from "./presentation/interfaces/confirm-email.interface.js";
-import { REQUEST_FORGOT_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/request-forgot-password.interface.js";
-import { CONFIRM_FORGOT_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/confirm-forgot-password.interface.js";
-import { GET_USER_USE_CASE_TOKEN } from "./presentation/interfaces/get-user-use-case.interface.js";
-import { DELETE_USER_USE_CASE_TOKEN } from "./presentation/interfaces/delete-user-use-case.interface.js";
-import { LOGIN_USER_USE_CASE_TOKEN } from "./presentation/interfaces/login-user-use-case.interface.js";
+import { CREATE_USER_USE_CASE_TOKEN } from "./presentation/interfaces/user/create-user.interface.js";
+import { CHANGE_NAME_USE_CASE_TOKEN } from "./presentation/interfaces/user/change-name-use-case.interface.js";
+import { CHANGE_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/user/change-password-use-case.interface.js";
+import { CHANGE_PHONE_NUMBER_USE_CASE_TOKEN } from "./presentation/interfaces/user/change-phone-number.interface.js";
+import { REQUEST_CHANGE_EMAIL_USE_CASE_TOKEN } from "./presentation/interfaces/user/request-change-email.interface.js";
+import { CONFIRM_EMAIL_CHANGE_USE_CASE_TOKEN } from "./presentation/interfaces/user/confirm-email.interface.js";
+import { REQUEST_FORGOT_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/user/request-forgot-password.interface.js";
+import { CONFIRM_FORGOT_PASSWORD_USE_CASE_TOKEN } from "./presentation/interfaces/user/confirm-forgot-password.interface.js";
+import { GET_USER_USE_CASE_TOKEN } from "./presentation/interfaces/user/get-user-use-case.interface.js";
+import { DELETE_USER_USE_CASE_TOKEN } from "./presentation/interfaces/user/delete-user-use-case.interface.js";
+import { LOGIN_USER_USE_CASE_TOKEN } from "./presentation/interfaces/user/login-user-use-case.interface.js";
 // REPOSITORY
 import { USER_REPOSITORY_TOKEN } from "./domain/repositories/user.repository.js";
 // IMPLEMENTS USER REPOSITORY

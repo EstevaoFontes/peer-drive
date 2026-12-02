@@ -1,7 +1,7 @@
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
 import { type IUserRepository, USER_REPOSITORY_TOKEN } from "../../domain/repositories/user.repository.js";
 import { Injectable, Inject, UnauthorizedException, NotFoundException } from "@nestjs/common";
-import { IGetUserUseCase } from "../../presentation/interfaces/get-user-use-case.interface.js";
+import { IGetUserUseCase } from "../../presentation/interfaces/user/get-user-use-case.interface.js";
 
 export interface GetUserOutPutDTO {
     readonly email: string

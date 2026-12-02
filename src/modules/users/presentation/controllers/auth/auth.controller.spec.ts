@@ -3,9 +3,9 @@ import type { Response } from "express";
 // CONTROLLER
 import { AuthController } from "./auth.controller.js";
 // INTERFACE
-import { ILoginUserUseCase } from "../../interfaces/login-user-use-case.interface.js";
-import { IRequestForgotPasswordUseCase } from "../../interfaces/request-forgot-password.interface.js";
-import { IConfirmForgotPasswordUseCase } from "../../interfaces/confirm-forgot-password.interface.js";
+import { ILoginUserUseCase } from "../../interfaces/user/login-user-use-case.interface.js";
+import { IRequestForgotPasswordUseCase } from "../../interfaces/user/request-forgot-password.interface.js";
+import { IConfirmForgotPasswordUseCase } from "../../interfaces/user/confirm-forgot-password.interface.js";
 
 describe("Test Controller Auth User.", () => {
 

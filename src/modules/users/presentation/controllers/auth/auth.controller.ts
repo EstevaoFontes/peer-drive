@@ -5,9 +5,9 @@ import { loginUserSchema } from "../../schemas/user/login-user.schemas.js";
 import { requestForgotPasswordSchema } from "../../schemas/user/request-forgot-password.schema.js";
 import { confirmForgotPasswordSchema } from "../../schemas/user/confirm-forgot-password.schema.js";
 // INTERFACES
-import { type ILoginUserUseCase, LOGIN_USER_USE_CASE_TOKEN } from "../../interfaces/login-user-use-case.interface.js";
-import { type IRequestForgotPasswordUseCase, REQUEST_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/request-forgot-password.interface.js";
-import { type IConfirmForgotPasswordUseCase, CONFIRM_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/confirm-forgot-password.interface.js";
+import { type ILoginUserUseCase, LOGIN_USER_USE_CASE_TOKEN } from "../../interfaces/user/login-user-use-case.interface.js";
+import { type IRequestForgotPasswordUseCase, REQUEST_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/user/request-forgot-password.interface.js";
+import { type IConfirmForgotPasswordUseCase, CONFIRM_FORGOT_PASSWORD_USE_CASE_TOKEN } from "../../interfaces/user/confirm-forgot-password.interface.js";
 
 
 @Controller("auth")
