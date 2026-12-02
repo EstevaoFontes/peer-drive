@@ -21,7 +21,8 @@ describe("Teste Delete User", () => {
             findById: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
-            findByIdWithDriverLicense: vi.fn()
+            findByIdWithDriverLicense: vi.fn(),
+            deleteDriverLicense: vi.fn()
         };
 
         tokenServiceMock = {

@@ -10,4 +10,5 @@ export interface IUserRepository {
     findByIdWithDriverLicense(id: string): Promise<User | null>
     update(user: User): Promise<void>;
     delete(id: string): Promise<boolean>;
+    deleteDriverLicense(id: string): Promise<boolean>
 }

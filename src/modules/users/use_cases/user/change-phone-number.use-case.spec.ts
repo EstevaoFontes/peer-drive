@@ -39,7 +39,8 @@ describe("Test Change phone number use case", () => {
             findById: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
-            findByIdWithDriverLicense: vi.fn()
+            findByIdWithDriverLicense: vi.fn(),
+            deleteDriverLicense: vi.fn()
         };
 
         tokenServiceMock = {

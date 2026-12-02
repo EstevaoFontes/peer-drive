@@ -156,4 +156,24 @@ export class UserRepository implements IUserRepository {
 
         return true;
     }
+
+
+    async deleteDriverLicense(id: string): Promise<boolean> {
+
+        const user = await this.userModel.findByPk(id, {
+            include: [DriverLicenseModel]
+        });
+
+        if (!user) {
+            return false;
+        }
+
+        if(!user.driverLicense){
+            return false;
+        }
+
+        await user.driverLicense.destroy();
+
+        return true;
+    }
 }
