@@ -31,7 +31,8 @@ describe("Test create User Use Case", () => {
             findById: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
-            findByIdWithDriverLicense: vi.fn()
+            findByIdWithDriverLicense: vi.fn(),
+            deleteDriverLicense: vi.fn()
 
         };
 

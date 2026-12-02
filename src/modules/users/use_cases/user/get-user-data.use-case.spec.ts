@@ -35,7 +35,8 @@ describe("Test request get data to user.", () => {
             findById: vi.fn(),
             update: vi.fn(),
             delete: vi.fn(),
-            findByIdWithDriverLicense: vi.fn()
+            findByIdWithDriverLicense: vi.fn(),
+            deleteDriverLicense: vi.fn()
         };
 
         tokenServiceMock = {
