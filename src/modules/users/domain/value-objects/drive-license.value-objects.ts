@@ -1,5 +1,6 @@
 import { UserId } from "./id-create.value-objects.js";
 import { DriveLicenseCategory } from "../enums/driver-license-category.enum.js";
+import { DomainError } from "../error/domain-error.js";
 
 export interface ICreateDriverLicense {
     userId: UserId
@@ -27,50 +28,68 @@ export class DriverLicense {
 
     ) { }
 
-    get userId(): UserId{
+    get userId(): UserId {
         return this._userId;
     }
 
-    get registration(): string{
+    get registration(): string {
         return this._registration;
     }
 
-    get category(): DriveLicenseCategory{
+    get category(): DriveLicenseCategory {
         return this._category;
     }
 
-    get firstLicenseDate(): Date{
+    get firstLicenseDate(): Date {
         return new Date(this._firstLicenseDate);
     }
 
-    get expirationDate(): Date{
+    get expirationDate(): Date {
         return new Date(this._expirationDate);
     }
 
     static create(input: ICreateDriverLicense): DriverLicense {
 
         if (!input.userId) {
-            throw new Error("Erro ao criar a Carteira de Habilitação.");
+            throw new DomainError(
+                "Erro ao criar a Carteira de Habilitação.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (!input.registration?.trim()) {
-            throw new Error("O número de registro não pode ser vazio.");
+            throw new DomainError(
+                "O número de registro não pode ser vazio.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (!input.category) {
-            throw new Error("Uma categoria deve ser selecionada.");
+            throw new DomainError(
+                "Uma categoria deve ser selecionada.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (!Object.values(DriveLicenseCategory).includes(input.category)) {
-            throw new Error("A categoria informada é inválida.");
+            throw new DomainError(
+                "A categoria informada é inválida.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (!input.firstLicenseDate) {
-            throw new Error("A data da primeira habilitação deve ser passada.");
+            throw new DomainError(
+                "A data da primeira habilitação deve ser passada.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (!input.expirationDate) {
-            throw new Error("A data de expiração deve ser passada.");
+            throw new DomainError(
+                "A data de expiração deve ser passada.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (
@@ -79,11 +98,17 @@ export class DriverLicense {
             Number.isNaN(input.expirationDate.getTime()) ||
             Number.isNaN(input.firstLicenseDate.getTime())
         ) {
-            throw new Error("Datas mal formatadas.");
+            throw new DomainError(
+                "Datas mal formatadas.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         if (input.expirationDate.getTime() <= input.firstLicenseDate.getTime()) {
-            throw new Error("A data de expiração não pode ser menor que a data da primeira habilitação.");
+            throw new DomainError(
+                "A data de expiração não pode ser menor que a data da primeira habilitação.",
+                "DRIVER_LICENSE_CREATE_NOT_ALLOWED"
+            );
         }
 
         return new DriverLicense(
@@ -110,11 +135,17 @@ export class DriverLicense {
     public renewal(newexpirationDate: Date): void {
 
         if (!(newexpirationDate instanceof Date) || Number.isNaN(newexpirationDate.getTime())) {
-            throw new Error("Datas mal formatadas.");
+            throw new DomainError(
+                "Datas mal formatadas.",
+                "DRIVER_LICENSE_RENEWAL_NOT_ALLOWED"
+            );
         }
 
         if (newexpirationDate.getTime() <= this._expirationDate.getTime()) {
-            throw new Error("A nova data de expiração deve ser posterior à data atual.");
+            throw new DomainError(
+                "A nova data de expiração deve ser posterior à data atual.",
+                "DRIVER_LICENSE_RENEWAL_NOT_ALLOWED"
+            );
         }
 
         const oneDayInMs = 1000 * 60 * 60 * 24;
@@ -129,8 +160,9 @@ export class DriverLicense {
         const differenceInDays = Math.ceil(differenceInMs / oneDayInMs);
 
         if (differenceInDays > 3) {
-            throw new Error(
-                "A renovação só pode ser realizada quando faltarem 3 dias ou menos para o vencimento."
+            throw new DomainError(
+                "A renovação só pode ser realizada quando faltarem 3 dias ou menos para o vencimento.",
+                "DRIVER_LICENSE_RENEWAL_NOT_ALLOWED"
             );
         }
 
@@ -141,11 +173,17 @@ export class DriverLicense {
     public addNewCategory(newCategory: DriveLicenseCategory): void {
 
         if (!Object.values(DriveLicenseCategory).includes(newCategory)) {
-            throw new Error("A categoria informada é inválida.");
+            throw new DomainError(
+                "A categoria informada é inválida.",
+                "UPDATE_NEW_CATEGORY_NOT_ALLOWED"
+            );
         }
 
-        if(newCategory == this._category){
-            throw new Error("A nova categoria não pode ser a mesma da anterior.");
+        if (newCategory == this._category) {
+            throw new DomainError(
+                "A nova categoria não pode ser a mesma da anterior.",
+                "UPDATE_NEW_CATEGORY_NOT_ALLOWED"
+            );
         }
 
         this._category = newCategory;
