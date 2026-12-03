@@ -48,6 +48,7 @@ import { MailModule } from "../core/infrastructure/email/mail.module.js";
 import { RedisModule } from "../core/infrastructure/cache/redis.module.js";
 import { UserPersistenceModule } from "./infrastructure/UserPersistence.module.js";
 import { JwtModule } from "@nestjs/jwt";
+import { DriverLicenseModule } from "./driverLicense.module.js";
 
 @Module({
     imports: [
@@ -55,6 +56,7 @@ import { JwtModule } from "@nestjs/jwt";
         MailModule,
         RedisModule,
         UserPersistenceModule,
+        DriverLicenseModule,
         JwtModule.register({
             secret: process.env.JWT_SECRET,
             signOptions: {

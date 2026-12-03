@@ -31,10 +31,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # 4. Executa a compilação (TypeScript build) para garantir que não há erros de tipagem
+      # 4. Executa verificação do ESLINT
+      - name: Run lint
+        run: npm run lint
+
+      # 5. Executa a compilação (TypeScript build) para garantir que não há erros de tipagem
       - name: Build project
         run: npm run build
 
-      # 5. Executa os testes unitários (Vitest em modo run para não ficar em modo watch)
+      # 6. Executa os testes unitários (Vitest em modo run para não ficar em modo watch)
       - name: Run unit tests
         run: npx vitest run

@@ -536,7 +536,6 @@ describe("User Controller (e2e)", () => {
                     newEmail: "john@gmail.com"
                 });
 
-
             expect(response.status).toBe(200);
         });
 
@@ -659,13 +658,15 @@ describe("User Controller (e2e)", () => {
 
             expect(response.status).toBe(200);
 
+            await new Promise(resolve => setTimeout(resolve, 100));
 
             const userWithNewName = await request(app.getHttpServer())
                 .get("/user/get-user")
                 .set("Cookie", accessTokenCookie!);
 
-
-            expect(userWithNewName.body.email).toEqual(newEmail);
+            expect(userWithNewName.status).toBe(200);
+            expect(userWithNewName.body).toHaveProperty("email");
+            expect(userWithNewName.body.email).toBe(newEmail);
         });
 
 
