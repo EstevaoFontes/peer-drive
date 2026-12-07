@@ -1,0 +1,322 @@
+import { describe, it, expect } from "vitest";
+import { Vehicle } from "./vehicle.entity.js";
+import { UserId } from "../../../users/domain/value-objects/id-create.value-objects.js";
+import { vehicleType } from "../enums/vehicle-types.enum.js";
+import { ChonsenPurpose } from "../value-objects/chosen-purpose.value-object.js";
+import { rentalPurpose } from "../enums/rental-purpose.enum.js";
+import { ImagesUrl } from "../value-objects/images.values.object.js";
+import { VehicleId } from "../value-objects/vehicle-id.value-objects.js";
+
+describe("Test Vehicle entity.", () => {
+
+    const newVehicle = {
+        ownerId: new UserId(),
+        type: vehicleType.CAR,
+        model: "KA",
+        brand: "Ford",
+        year: 2014,
+        dailyRate: 130,
+        imageUrl: ["url1.jpg", "url2.png"],
+        chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES]
+    };
+    describe("Test Creation Vehicle", () => {
+
+
+        it("Should create a new Vehicle instance.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            expect(vehicle).toBeInstanceOf(Vehicle);
+
+            expect(vehicle.id).toBeInstanceOf(VehicleId);
+            expect(vehicle.id).toBeDefined();
+
+            expect(vehicle.ownerId).toBeInstanceOf(UserId);
+            expect(vehicle.ownerId).toBeDefined();
+
+            expect(vehicle.type).toEqual("CAR");
+            expect(typeof vehicle.type).toBe("string");
+
+            expect(typeof vehicle.model).toBe("string");
+            expect(vehicle.model).toEqual("KA");
+
+            expect(typeof vehicle.year).toBe("number");
+            expect(vehicle.year).toEqual(2014);
+
+            expect(typeof vehicle.dailyRate).toBe("number");
+            expect(vehicle.dailyRate).toEqual(130);
+
+            expect(vehicle.imageUrl.value).toEqual(["url1.jpg", "url2.png"]);
+            expect(vehicle.imageUrl).toBeInstanceOf(ImagesUrl);
+
+            expect(vehicle.chosenPurpose.value).toEqual([rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES]);
+            expect(vehicle.chosenPurpose).toBeInstanceOf(ChonsenPurpose);
+        });
+
+        it.each([
+            {
+                testCase: "Should throw error if owner-id is empty.",
+                ownerId: undefined as unknown as UserId,
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 2014,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Owner is required."
+            },
+
+            {
+                testCase: "Should throw error if wrong type.",
+                ownerId: new UserId(),
+                type: "CARRETA" as vehicleType,
+                model: "KA",
+                brand: "Ford",
+                year: 2014,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Invalid vehicle type."
+            },
+
+            {
+                testCase: "Should throw error if model is empty.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "",
+                brand: "Ford",
+                year: 2014,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Model is required."
+            },
+
+            {
+                testCase: "Should throw error if brand is empty.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "",
+                year: 2014,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Brand is required."
+            },
+
+            {
+                testCase: "Should throw error if year is minor or euqual 0.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 0,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Invalid vehicle year."
+            },
+
+            {
+                testCase: "Should throw error if year is not a integer.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100.20,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Invalid vehicle year."
+            },
+
+            {
+                testCase: "Should throw error if image is empty.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: [],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Vehicle must have between 1 and 4 valid images."
+            },
+
+            {
+                testCase: "Should throw error if have more than 4 images.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png", "url3.png", "url4.png", "url5.png"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Vehicle must have between 1 and 4 valid images."
+            },
+
+            {
+                testCase: "Should throw an error if the image extension is anything other than .jpg or .png.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.docs"],
+                chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
+                expectedError: "Only JPG and PNG images are allowed."
+            },
+
+            {
+                testCase: "Should throw an error if Chosen Purpose is empty.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [],
+                expectedError: "At least one rental purpose must be selected."
+            },
+
+            {
+                testCase: "Should throw an error if Chosen Purpose is not accepted.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: ["Travel" as rentalPurpose],
+                expectedError: "This type of purpose is not accepted."
+            },
+
+            {
+                testCase: "Should throw an error if vehicle type not accepeted chosen purpose.",
+                ownerId: new UserId(),
+                type: vehicleType.CAR,
+                model: "KA",
+                brand: "Ford",
+                year: 100,
+                dailyRate: 130,
+                imageUrl: ["url1.jpg", "url2.png"],
+                chosenPurpose: [rentalPurpose.CONSTRUCTION],
+                expectedError: "This vehicle type does not accept this purpose."
+            },
+
+
+        ])("$testCase", ({ ownerId, type, model, brand, year, dailyRate, imageUrl, chosenPurpose, expectedError }) => {
+
+            expect(() => {
+                Vehicle.createVehicle({ ownerId, type, model, brand, year, dailyRate, imageUrl, chosenPurpose });
+            }).toThrow(expectedError);
+
+        });
+
+    });
+
+
+    describe("Test Rent Vehicle", () => {
+
+        it("Should Rented Vehicle.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.rent();
+
+            expect(vehicle.isAvailable).toEqual(false);
+
+        });
+
+
+        it("Should throw error if vehicle is not enable to rented.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.disableRental();
+
+            expect(() => vehicle.rent()).toThrow(
+                "This vehicle is not enabled for rental."
+            );
+
+            expect(vehicle.isAvailable).toEqual(true);
+            expect(vehicle.isRentalEnabled).toEqual(false);
+
+        });
+
+
+        it("Should throw error if vehicle is already rented.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.rent();
+
+            expect(() => vehicle.rent()).toThrow(
+                "This Vehicle is already rented."
+            );
+
+            expect(vehicle.isAvailable).toEqual(false);
+            expect(vehicle.isRentalEnabled).toEqual(true);
+
+        });
+
+    });
+
+
+    describe("Test Return Vehicle.", () => {
+        it("Should Return Vehicle.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.rent();
+
+            vehicle.returnVehicle();
+
+            expect(vehicle.isAvailable).toEqual(true);
+        });
+
+
+        it("Should throw an error if the vehicle is already available.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.rent();
+
+            vehicle.returnVehicle();
+
+            expect(() => vehicle.returnVehicle()).toThrow("This vehicle is now available.");
+
+            expect(vehicle.isAvailable).toEqual(true);
+        });
+
+    });
+
+    describe("Test is Rental Enabled", () => {
+
+        it("Should disable and enable rental.", () => {
+
+            const vehicle = Vehicle.createVehicle(newVehicle);
+
+            vehicle.disableRental();
+            expect(vehicle.isRentalEnabled).toEqual(false);
+
+            vehicle.disableRental();
+            expect(vehicle.isRentalEnabled).toEqual(false);
+
+            vehicle.enableRental();
+            expect(vehicle.isRentalEnabled).toEqual(true);
+
+            vehicle.enableRental();
+            expect(vehicle.isRentalEnabled).toEqual(true);
+
+        });
+
+    });
+
+});
