@@ -1,91 +1,164 @@
 import { VehicleId } from "../value-objects/vehicle-id.value-objects.js";
 import { UserId } from "../../../users/domain/value-objects/id-create.value-objects.js";
 import { vehicleType } from "../enums/vehicle-types.enum.js";
+import { ChonsenPurpose } from "../value-objects/chosen-purpose.value-object.js";
 import { rentalPurpose } from "../enums/rental-purpose.enum.js";
+import { ImagesUrl } from "../value-objects/images.values.object.js";
 
 
-export abstract class Vehicle {
+interface ICreateVehicle {
+    ownerId: UserId
+    type: vehicleType
+    model: string
+    brand: string
+    year: number
+    dailyRate: number
+    imageUrl: string[]
+    chosenPurpose: rentalPurpose[]
+}
 
-    protected abstract get pricingStrategies(): Partial<Record<rentalPurpose, (base: number) => number >>;
+
+export class Vehicle {
 
     constructor(
-        public readonly id: VehicleId | undefined,
-        public readonly ownerId: UserId,
-        public type: vehicleType,
-        public model: string,
-        public brand: string,
-        public year: string,
-        public dailyRate: number,
-        public imageUrl: string[],
-        public isAvailable: boolean = true  
-    ) {
-        if (!ownerId) {
-            throw new Error("Erro ao cadastrar o carro.");
+        private readonly _id: VehicleId,
+        private readonly _ownerId: UserId,
+        private readonly _type: vehicleType,
+        private _model: string,
+        private _brand: string,
+        private _year: number,
+        private _dailyRate: number,
+        private _imageUrl: ImagesUrl,
+        private _isAvailable: boolean = true,
+        private _chosenPurpose: ChonsenPurpose,
+        private _isRentalEnabled: boolean = true
+    ) { }
+
+
+    get type(): vehicleType {
+        return this._type;
+    }
+
+    get model(): string {
+        return this._model;
+    }
+
+    get brand(): string {
+        return this._brand;
+    }
+
+    get year(): number {
+        return this._year;
+    }
+
+    get dailyRate(): number {
+        return this._dailyRate;
+    }
+
+    get isAvailable(): boolean {
+        return this._isAvailable;
+    }
+
+    get imageUrl(): ImagesUrl {
+        return this._imageUrl;
+    }
+
+    get id(): VehicleId {
+        return this._id;
+    }
+
+    get ownerId(): UserId {
+        return this._ownerId;
+    }
+
+    get chosenPurpose(): ChonsenPurpose {
+        return this._chosenPurpose;
+    }
+
+    get isRentalEnabled(): boolean {
+        return this._isRentalEnabled;
+    }
+
+
+
+    static createVehicle(input: ICreateVehicle): Vehicle {
+
+        if (!input.ownerId) {
+            throw new Error("Owner is required.");
         }
 
-        if (!type) {
-            throw new Error("É obrigatório enviar o tipo do veículo.");
+        if (!Object.values(vehicleType).includes(input.type)) {
+            throw new Error("Invalid vehicle type.");
         }
 
-        if (!Object.values(vehicleType).includes(type)) {
-            throw new Error(`O tipo de Veículo (${type}) não é válido.`);
+        if (!input.model?.trim()) {
+            throw new Error("Model is required.");
         }
 
-        if (!model) {
-            throw new Error("É obrigatório o Modelo.");
+        if (!input.brand?.trim()) {
+            throw new Error("Brand is required.");
         }
 
-        if (!brand) {
-            throw new Error("É obrigatório a Marca.");
+        if (!Number.isFinite(input.dailyRate) || input.dailyRate <= 0) {
+            throw new Error("Invalid daily rate.");
         }
 
-        if (!dailyRate) {
-            throw new Error("É obrigatório enviar um valor do carro.");
+        if (!Number.isInteger(input.year) || input.year <= 0) {
+            throw new Error("Invalid vehicle year.");
         }
 
-        if (imageUrl.length < 1) {
-            throw new Error("Tem que enviar pelo menos 1 imagem.");
-        }
+        const chosen_purpose = new ChonsenPurpose(input.type, input.chosenPurpose);
 
-        if (imageUrl.length > 4) {
-            throw new Error("Não é permitido mais que 4 imagens.");
-        }
+        const image_url = new ImagesUrl(input.imageUrl);
 
-        if (!year) {
-            throw new Error("É obrigatório o ano.");
-        }
+        const vehicle = new Vehicle(
+            new VehicleId(),
+            input.ownerId,
+            input.type,
+            input.model,
+            input.brand,
+            input.year,
+            input.dailyRate,
+            image_url,
+            true,
+            chosen_purpose
+        );
+
+        return vehicle;
 
     }
 
 
     public rent(): void {
-        if (!this.isAvailable) {
-            throw new Error("Esse veículo já está alugado.");
+
+        if (!this._isAvailable) {
+            throw new Error("This Vehicle is already rented.");
         }
 
-        this.isAvailable = false;
+        if (!this._isRentalEnabled) {
+            throw new Error("This vehicle is not enabled for rental.");
+        }
+
+        this._isAvailable = false;
     };
-    
+
 
     public returnVehicle(): void {
-        if (this.isAvailable) {
-            throw new Error("Este Veículo já está disponível.");
+        
+        if (this._isAvailable) {
+            throw new Error("This vehicle is now available.");
         }
 
-        this.isAvailable = true;
+        this._isAvailable = true;
     };
 
+    public disableRental(): void {
+        this._isRentalEnabled = false;
+    }
 
-    public calculateCostByTypeUse(typeUse: rentalPurpose): number{
 
-        const getStrategy = this.pricingStrategies[typeUse];
-
-        if(!getStrategy){
-            throw new Error("Esse veículo não aceita esse tipo de uso.");
-        }
-
-        return getStrategy(this.dailyRate);
-
-    };
+    public enableRental(): void {
+        this._isRentalEnabled = true;
+    }
 
 }
