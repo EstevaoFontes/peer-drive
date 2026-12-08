@@ -17,6 +17,20 @@ interface ICreateVehicle {
     chosenPurpose: rentalPurpose[]
 }
 
+interface IVehicleRestored {
+    id: string,
+    ownerId: string,
+    type: vehicleType,
+    model: string,
+    brand: string,
+    year: number,
+    dailyRate: number,
+    imageUrl: string[],
+    isAvailable: boolean,
+    chosenPurpose: rentalPurpose[],
+    isRentalEnabled: boolean
+}
+
 
 export class Vehicle {
 
@@ -144,7 +158,7 @@ export class Vehicle {
 
 
     public returnVehicle(): void {
-        
+
         if (this._isAvailable) {
             throw new Error("This vehicle is now available.");
         }
@@ -159,6 +173,23 @@ export class Vehicle {
 
     public enableRental(): void {
         this._isRentalEnabled = true;
+    }
+
+
+    static restore(input: IVehicleRestored): Vehicle {
+        return new Vehicle(
+            new VehicleId(input.id),
+            new UserId(input.ownerId),
+            input.type,
+            input.model,
+            input.brand,
+            input.year,
+            input.dailyRate,
+            new ImagesUrl(input.imageUrl),
+            input.isAvailable,
+            new ChonsenPurpose(input.type, input.chosenPurpose),
+            input.isRentalEnabled
+        );
     }
 
 }
