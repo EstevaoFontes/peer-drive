@@ -20,6 +20,7 @@ export interface CreateVehicleDTO {
 
 @Injectable()
 export class CreateVehicleUseCase {
+    
     constructor(
         @Inject(VEHICLE_REPOSITORY_TOKEN)
         private readonly vehicleRepository: IVehicleRepository,
