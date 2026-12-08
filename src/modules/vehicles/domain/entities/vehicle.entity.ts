@@ -6,7 +6,7 @@ import { rentalPurpose } from "../enums/rental-purpose.enum.js";
 import { ImagesUrl } from "../value-objects/images.values.object.js";
 
 
-interface ICreateVehicle {
+export interface ICreateVehicle {
     ownerId: UserId
     type: vehicleType
     model: string
