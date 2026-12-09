@@ -96,7 +96,7 @@ describe("Test Images Value Object.", () => {
 
             const images = new ImagesUrl(input);
 
-            images.removeImage(["url1.jpg"]);
+            images.removeImages(["url1.jpg"]);
 
             expect(images.value).toEqual(["url2.png"]);
 
@@ -126,7 +126,7 @@ describe("Test Images Value Object.", () => {
             const images = new ImagesUrl(input);
 
             expect(() => {
-                images.removeImage(removeImage);
+                images.removeImages(removeImage);
             }).toThrow(expectedError);
 
         });

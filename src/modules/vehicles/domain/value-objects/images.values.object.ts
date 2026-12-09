@@ -31,7 +31,7 @@ export class ImagesUrl {
         return [...this._value];
     }
 
-    public removeImage(input: string[]): void {
+    public removeImages(input: string[]): void {
 
         if (input.length === 0) {
             throw new Error("Not Images provide.");
