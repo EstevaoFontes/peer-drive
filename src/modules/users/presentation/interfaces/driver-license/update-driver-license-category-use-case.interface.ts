@@ -1,4 +1,4 @@
-import { UpdateDriverLicenseCategoryDTO } from "../../../use_cases/driver-license/update-driver-license-category.use-case.js";
+import { UpdateDriverLicenseCategoryDTO } from "../../../use_cases/driver-license/update/update-driver-license-category.use-case.js";
 
 export interface IUpdateDriverLicenseCategoryUseCase {
     execute(token: string, input: UpdateDriverLicenseCategoryDTO): Promise<void>

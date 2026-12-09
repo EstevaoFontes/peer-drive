@@ -1,4 +1,4 @@
-import type { UserLoginDTO, UserLoginOutPutDTO } from "../../../use_cases/user/login.use-case.js";
+import type { UserLoginDTO, UserLoginOutPutDTO } from "../../../use_cases/user/login/login.use-case.js";
 
 export interface ILoginUserUseCase{
     execute(input: UserLoginDTO): Promise<UserLoginOutPutDTO>

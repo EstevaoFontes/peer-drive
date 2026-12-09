@@ -17,11 +17,11 @@ import { DELETE_DRIVER_LICENSE_USE_CASE_TOKEN } from "./presentation/interfaces/
 import { GET_DRIVER_LICENSE_USE_CASE_TOKEN } from "./presentation/interfaces/driver-license/get-driver-license-use-case.interface.js";
 import { USER_REPOSITORY_TOKEN } from "./domain/repositories/user.repository.js";
 // USE CASES INTERFACE
-import { CreateDriverLicenseUseCase } from "./use_cases/driver-license/create-driver-license.use-case.js";
-import { RenewDriverLicenseUseCase } from "./use_cases/driver-license/renew-driver-license.use-case.js";
-import { UpdateDriverLicenseCategoryUseCase } from "./use_cases/driver-license/update-driver-license-category.use-case.js";
-import { GetDriverLicenseDataUseCase } from "./use_cases/driver-license/get-driver-license-data.use-case.js";
-import { DeleteDriverLicenseUseCase } from "./use_cases/driver-license/delete-driver-license.use-case.js";
+import { CreateDriverLicenseUseCase } from "./use_cases/driver-license/create/create-driver-license.use-case.js";
+import { RenewDriverLicenseUseCase } from "./use_cases/driver-license/update/renew-driver-license.use-case.js";
+import { UpdateDriverLicenseCategoryUseCase } from "./use_cases/driver-license/update/update-driver-license-category.use-case.js";
+import { GetDriverLicenseDataUseCase } from "./use_cases/driver-license/get/get-driver-license-data.use-case.js";
+import { DeleteDriverLicenseUseCase } from "./use_cases/driver-license/delete/delete-driver-license.use-case.js";
 // REPOSITORY
 import { UserRepository } from "./infrastructure/repositories/user.repository.js";
 
