@@ -30,7 +30,7 @@ import { type IDeleteUserUseCase, DELETE_USER_USE_CASE_TOKEN } from "../../inter
 import { type IRequestChangeEmailUseCase, REQUEST_CHANGE_EMAIL_USE_CASE_TOKEN } from "../../interfaces/user/request-change-email.interface.js";
 import { type IConfirmEmailChangeUseCase, CONFIRM_EMAIL_CHANGE_USE_CASE_TOKEN } from "../../interfaces/user/confirm-email.interface.js";
 // DTO
-import type { GetUserOutPutDTO } from "../../../use_cases/user/get-user-data.use-case.js";
+import type { GetUserOutPutDTO } from "../../../use_cases/user/get/get-user-data.use-case.js";
 
 @Controller("user")
 export class UserController {

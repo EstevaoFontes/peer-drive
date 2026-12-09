@@ -1,4 +1,4 @@
-import { CreateDriverLicenseDTO } from "../../../use_cases/driver-license/create-driver-license.use-case.js";
+import { CreateDriverLicenseDTO } from "../../../use_cases/driver-license/create/create-driver-license.use-case.js";
 
 export interface ICreateDriverLicenseUsecase {
     execute(token: string, input: CreateDriverLicenseDTO): Promise<void>

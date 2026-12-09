@@ -24,7 +24,7 @@ import { type IRenewDriverLicenseUseCase, RENEW_DRIVER_LICENSE_USE_CASE_TOKEN } 
 import { type IUpdateDriverLicenseCategoryUseCase, UPDATE_DRIVER_LICENSE_CATEGORY_USE_CASE_TOKEN } from "../../interfaces/driver-license/update-driver-license-category-use-case.interface.js";
 import { type IDeleteDriverLicenseUseCase, DELETE_DRIVER_LICENSE_USE_CASE_TOKEN } from "../../interfaces/driver-license/delete-driver-license-use-case.interface.js";
 // DTO
-import type { GetDriverLicenseOutPutDTO } from "../../../use_cases/driver-license/get-driver-license-data.use-case.js";
+import type { GetDriverLicenseOutPutDTO } from "../../../use_cases/driver-license/get/get-driver-license-data.use-case.js";
 
 
 @Controller("driver-license")

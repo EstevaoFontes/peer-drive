@@ -1,4 +1,4 @@
-import { RenewDriverLicenseDTO } from "../../../use_cases/driver-license/renew-driver-license.use-case.js";
+import { RenewDriverLicenseDTO } from "../../../use_cases/driver-license/update/renew-driver-license.use-case.js";
 
 export interface IRenewDriverLicenseUseCase {
     execute(token: string, input: RenewDriverLicenseDTO): Promise<void>

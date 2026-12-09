@@ -1,4 +1,4 @@
-import type { CreateUserDTO } from "../../../use_cases/user/create-user.use-case.js";
+import type { CreateUserDTO } from "../../../use_cases/user/create/create-user.use-case.js";
 
 export interface ICreateUserUseCase {
     execute(input: CreateUserDTO): Promise<void>
