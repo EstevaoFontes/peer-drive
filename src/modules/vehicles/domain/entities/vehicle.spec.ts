@@ -17,8 +17,9 @@ describe("Test Vehicle entity.", () => {
         year: 2014,
         dailyRate: 130,
         imageUrl: ["url1.jpg", "url2.png"],
-        chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES]
+        chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
     };
+
     describe("Test Creation Vehicle", () => {
 
 
@@ -315,6 +316,60 @@ describe("Test Vehicle entity.", () => {
             vehicle.enableRental();
             expect(vehicle.isRentalEnabled).toEqual(true);
 
+        });
+
+    });
+
+    describe("restore", () => {
+
+        const input = {
+            id: "vehicle-123",
+            ownerId: "user-123",
+            type: vehicleType.CAR,
+            model: "Renegade",
+            brand: "Jeep",
+            year: 2020,
+            dailyRate: 180,
+            imageUrl: ["image1.jpg", "image2.png"],
+            isAvailable: false,
+            chosenPurpose: [
+                rentalPurpose.APP_RIDES,
+                rentalPurpose.DELIVERIES
+            ],
+            isRentalEnabled: false,
+            addressId: "address-123"
+        };
+
+        it("should restore a vehicle with all persisted data", () => {
+
+            const vehicle = Vehicle.restore(input);
+
+            expect(vehicle.id.value).toBe(input.id);
+            expect(vehicle.ownerId.value).toBe(input.ownerId);
+
+            expect(vehicle.type).toBe(input.type);
+            expect(vehicle.model).toBe(input.model);
+            expect(vehicle.brand).toBe(input.brand);
+            expect(vehicle.year).toBe(input.year);
+            expect(vehicle.dailyRate).toBe(input.dailyRate);
+
+            expect(vehicle.imageUrl.value).toEqual(input.imageUrl);
+            expect(vehicle.chosenPurpose.value).toEqual(input.chosenPurpose);
+
+            expect(vehicle.isAvailable).toBe(false);
+            expect(vehicle.isRentalEnabled).toBe(false);
+
+            expect(vehicle.addressId).toBe(input.addressId);
+        });
+
+        it("should restore a vehicle without an associated address", () => {
+
+            const vehicle = Vehicle.restore({
+                ...input,
+                addressId: null
+            });
+
+            expect(vehicle.addressId).toBeNull();
         });
 
     });
