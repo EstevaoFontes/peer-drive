@@ -130,7 +130,7 @@ describe("Test Chonse Purpose Value Object.", () => {
             {
                 testCase: "Should throw error if purpose is empty.",
                 removePurpose: [],
-                expectedError: "No Purpose provide."
+                expectedError: "No Purpose provided."
             },
 
             {
