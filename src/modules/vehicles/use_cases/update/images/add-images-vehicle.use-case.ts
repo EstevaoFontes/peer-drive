@@ -1,5 +1,5 @@
-import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../domain/repositories/vehicle.repository.js";
-import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
+import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../../domain/repositories/vehicle.repository.js";
+import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/services/token-service.interface.js";
 import { ForbiddenException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 
 export interface IAddImagesDTO {
