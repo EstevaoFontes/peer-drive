@@ -101,7 +101,7 @@ export class ChonsenPurpose {
     removePurpose(purpose: rentalPurpose[]): void {
 
         if (purpose.length === 0) {
-            throw new Error("No Purpose provide.");
+            throw new Error("No Purpose provided.");
         }
 
         if (new Set(purpose).size !== purpose.length) {
