@@ -15,6 +15,7 @@ export interface CreateVehicleDTO {
     dailyRate: number
     imageUrl: string[]
     chosenPurpose: rentalPurpose[]
+    addressId: string | null
 }
 
 
@@ -46,7 +47,8 @@ export class CreateVehicleUseCase {
             year: input.year,
             dailyRate: input.dailyRate,
             imageUrl: input.imageUrl,
-            chosenPurpose: input.chosenPurpose
+            chosenPurpose: input.chosenPurpose,
+            addressId: input.addressId
         });
 
         await this.vehicleRepository.create(newVehicle);

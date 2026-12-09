@@ -31,7 +31,8 @@ describe("Test Update data Vehicle Use Case", () => {
         imageUrl: ["url1.jpg", "url2.png"],
         isAvailable: true,
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES],
-        isRentalEnabled: true
+        isRentalEnabled: true,
+        addressId: "adress-id"
     });
 
 

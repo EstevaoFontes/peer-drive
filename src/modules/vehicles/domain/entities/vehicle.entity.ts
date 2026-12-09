@@ -15,6 +15,7 @@ export interface ICreateVehicle {
     dailyRate: number
     imageUrl: string[]
     chosenPurpose: rentalPurpose[]
+    addressId?: string | null
 }
 
 interface IVehicleRestored {
@@ -29,6 +30,7 @@ interface IVehicleRestored {
     isAvailable: boolean,
     chosenPurpose: rentalPurpose[],
     isRentalEnabled: boolean
+    addressId: string | null
 }
 
 
@@ -45,7 +47,8 @@ export class Vehicle {
         private _imageUrl: ImagesUrl,
         private _isAvailable: boolean = true,
         private _chosenPurpose: ChonsenPurpose,
-        private _isRentalEnabled: boolean = true
+        private _isRentalEnabled: boolean = true,
+        private _addressId: string | null
     ) { }
 
 
@@ -93,6 +96,10 @@ export class Vehicle {
         return this._isRentalEnabled;
     }
 
+    get addressId(): string | null {
+        return this._addressId;
+    }
+
 
 
     static createVehicle(input: ICreateVehicle): Vehicle {
@@ -135,7 +142,9 @@ export class Vehicle {
             input.dailyRate,
             image_url,
             true,
-            chosen_purpose
+            chosen_purpose,
+            true,
+            input.addressId ?? null
         );
 
         return vehicle;
@@ -188,8 +197,13 @@ export class Vehicle {
             new ImagesUrl(input.imageUrl),
             input.isAvailable,
             new ChonsenPurpose(input.type, input.chosenPurpose),
-            input.isRentalEnabled
+            input.isRentalEnabled,
+            input.addressId
         );
+    }
+
+    public updateIdAdress(id: string | null): void {
+        this._addressId = id;
     }
 
 }
