@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach, type Mocked } from "vitest";
-import { ITokenService } from "../../../core/services/token-service.interface.js";
-import { IVehicleRepository } from "../../domain/repositories/vehicle.repository.js";
+import { ITokenService } from "../../../../core/services/token-service.interface.js";
+import { IVehicleRepository } from "../../../domain/repositories/vehicle.repository.js";
 import { GetAllUserVehicleUseCase } from "./get-all-user-vehicle.use-case.js";
-import { Vehicle } from "../../domain/entities/vehicle.entity.js";
-import { vehicleType } from "../../domain/enums/vehicle-types.enum.js";
-import { rentalPurpose } from "../../domain/enums/rental-purpose.enum.js";
+import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
+import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
+import { Vehicle } from "../../../domain/entities/vehicle.entity.js";
+import { Address } from "../../../../adress/domain/entities/address.entity.js";
 
 describe("Test Get User Vehicle Use Case", () => {
 
@@ -14,9 +15,7 @@ describe("Test Get User Vehicle Use Case", () => {
     let tokenServiceMock: TokenServiceMock;
     let vehicleRepositoryMock: VehicleRepositoryMock;
     let getAllUserVehicleUseCase: GetAllUserVehicleUseCase;
-    let allUserVehicle: Vehicle[];
-    let vehicle1: Vehicle;
-    let vehicle2: Vehicle;
+    let allUserVehicle: { vehicle: Vehicle, address: Address | null }[];
 
     const recreateVehicle = (id: string) => Vehicle.restore({
         id: id,
@@ -29,7 +28,19 @@ describe("Test Get User Vehicle Use Case", () => {
         imageUrl: ["url1.jpg", "url2.png"],
         isAvailable: true,
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES],
-        isRentalEnabled: true
+        isRentalEnabled: true,
+        addressId: "adress-id"
+    });
+
+    const restoreAddress = () => Address.restore({
+        id: "address-id",
+        zipcode: "78523562",
+        neighborhood: "Ganton",
+        city: "Los Santos",
+        country: "United States",
+        street: "Groove Street",
+        state: "San Andreas",
+        number: 96745
     });
 
     beforeEach(() => {
@@ -55,11 +66,16 @@ describe("Test Get User Vehicle Use Case", () => {
             updatePurpose: vi.fn(),
         };
 
-        vehicle1 = recreateVehicle("id-1");
-        allUserVehicle.push(vehicle1);
-        vehicle2 = recreateVehicle("id-2");
-        allUserVehicle.push(vehicle2);
-
+        allUserVehicle = [
+            {
+                vehicle: recreateVehicle("id-1"),
+                address: restoreAddress()
+            },
+            {
+                vehicle: recreateVehicle("id-2"),
+                address: null
+            }
+        ];
 
         getAllUserVehicleUseCase = new GetAllUserVehicleUseCase(vehicleRepositoryMock, tokenServiceMock);
     });
@@ -68,7 +84,7 @@ describe("Test Get User Vehicle Use Case", () => {
 
         vi.mocked(tokenServiceMock.verify).mockResolvedValue({ userID: "id-user", email: "teste@gmail.com" });
 
-        vi.mocked(vehicleRepositoryMock.getAllUserVehicle).mockResolvedValue(allUserVehicle);
+        vi.mocked(vehicleRepositoryMock.getAllUserVehicle).mockResolvedValue({ vehicles: allUserVehicle });
 
         const result = await getAllUserVehicleUseCase.execute("token-123");
 
@@ -79,40 +95,48 @@ describe("Test Get User Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.getAllUserVehicle).toHaveBeenCalledTimes(1);
 
         expect(result).toEqual({
-            allVehicles: [
+            vehicles: [
                 {
-                    id: "id-1",
-                    type: vehicleType.CAR,
-                    model: "Renegade",
-                    brand: "Jeep",
-                    year: 2020,
-                    dailyRate: 180,
-                    imageUrl: ["url1.jpg", "url2.png"],
-                    chosenPurpose: [
-                        rentalPurpose.APP_RIDES,
-                        rentalPurpose.DELIVERIES
-                    ],
-                    isRentalEnabled: true
+                    vehicle: {
+                        id: "id-1",
+                        type: vehicleType.CAR,
+                        model: "Renegade",
+                        brand: "Jeep",
+                        year: 2020,
+                        dailyRate: 180,
+                        imageUrl: ["url1.jpg", "url2.png"],
+                        chosenPurpose: [
+                            rentalPurpose.APP_RIDES,
+                            rentalPurpose.DELIVERIES
+                        ],
+                        isRentalEnabled: true
+                    },
+                    address: {
+                        city: "Los Santos",
+                        neighborhood: "Ganton",
+                        state: "San Andreas",
+                    }
                 },
                 {
-                    id: "id-2",
-                    type: vehicleType.CAR,
-                    model: "Renegade",
-                    brand: "Jeep",
-                    year: 2020,
-                    dailyRate: 180,
-                    imageUrl: ["url1.jpg", "url2.png"],
-                    chosenPurpose: [
-                        rentalPurpose.APP_RIDES,
-                        rentalPurpose.DELIVERIES
-                    ],
-                    isRentalEnabled: true
+                    vehicle: {
+                        id: "id-2",
+                        type: vehicleType.CAR,
+                        model: "Renegade",
+                        brand: "Jeep",
+                        year: 2020,
+                        dailyRate: 180,
+                        imageUrl: ["url1.jpg", "url2.png"],
+                        chosenPurpose: [
+                            rentalPurpose.APP_RIDES,
+                            rentalPurpose.DELIVERIES
+                        ],
+                        isRentalEnabled: true
+                    },
+                    address: null
                 }
             ]
         });
     });
-
-
 
     it("Should throw error if token expired or invalid.", async () => {
 
@@ -134,7 +158,7 @@ describe("Test Get User Vehicle Use Case", () => {
 
         vi.mocked(tokenServiceMock.verify).mockResolvedValue({ userID: "id-user", email: "teste@gmail.com" });
 
-        vi.mocked(vehicleRepositoryMock.getAllUserVehicle).mockResolvedValue([]);
+        vi.mocked(vehicleRepositoryMock.getAllUserVehicle).mockResolvedValue({ vehicles: [] });
 
         await expect(getAllUserVehicleUseCase.execute("token-123"))
             .rejects

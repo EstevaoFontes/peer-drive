@@ -5,6 +5,7 @@ import { Vehicle } from "../../domain/entities/vehicle.entity.js";
 import { UserId } from "../../../users/domain/value-objects/id-create.value-objects.js";
 import { vehicleType } from "../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../domain/enums/rental-purpose.enum.js";
+import { AddressId } from "../../../adress/domain/value-object/address-id.value.object.js";
 
 
 export interface CreateVehicleDTO {
@@ -21,7 +22,7 @@ export interface CreateVehicleDTO {
 
 @Injectable()
 export class CreateVehicleUseCase {
-    
+
     constructor(
         @Inject(VEHICLE_REPOSITORY_TOKEN)
         private readonly vehicleRepository: IVehicleRepository,
@@ -48,7 +49,7 @@ export class CreateVehicleUseCase {
             dailyRate: input.dailyRate,
             imageUrl: input.imageUrl,
             chosenPurpose: input.chosenPurpose,
-            addressId: input.addressId
+            addressId: input.addressId ? new AddressId(input.addressId) : null
         });
 
         await this.vehicleRepository.create(newVehicle);

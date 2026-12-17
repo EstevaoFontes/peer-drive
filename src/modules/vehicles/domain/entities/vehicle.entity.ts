@@ -4,6 +4,7 @@ import { vehicleType } from "../enums/vehicle-types.enum.js";
 import { ChonsenPurpose } from "../value-objects/chosen-purpose.value-object.js";
 import { rentalPurpose } from "../enums/rental-purpose.enum.js";
 import { ImagesUrl } from "../value-objects/images.values.object.js";
+import { AddressId } from "../../../adress/domain/value-object/address-id.value.object.js";
 
 
 export interface ICreateVehicle {
@@ -15,7 +16,7 @@ export interface ICreateVehicle {
     dailyRate: number
     imageUrl: string[]
     chosenPurpose: rentalPurpose[]
-    addressId?: string | null
+    addressId: AddressId | null
 }
 
 interface IVehicleRestored {
@@ -48,7 +49,7 @@ export class Vehicle {
         private _isAvailable: boolean = true,
         private _chosenPurpose: ChonsenPurpose,
         private _isRentalEnabled: boolean = true,
-        private _addressId: string | null
+        private _addressId: AddressId | null
     ) { }
 
 
@@ -96,7 +97,7 @@ export class Vehicle {
         return this._isRentalEnabled;
     }
 
-    get addressId(): string | null {
+    get addressId(): AddressId | null {
         return this._addressId;
     }
 
@@ -144,7 +145,7 @@ export class Vehicle {
             true,
             chosen_purpose,
             true,
-            input.addressId ?? null
+            input.addressId
         );
 
         return vehicle;
@@ -198,12 +199,12 @@ export class Vehicle {
             input.isAvailable,
             new ChonsenPurpose(input.type, input.chosenPurpose),
             input.isRentalEnabled,
-            input.addressId
+            input.addressId !== null ? new AddressId(input.addressId) : null
         );
     }
 
-    public updateIdAdress(id: string | null): void {
-        this._addressId = id;
+    public updateIdAdress(addressId: AddressId | null): void {
+        this._addressId = addressId;
     }
 
 }

@@ -1,19 +1,44 @@
 import { Vehicle } from "../entities/vehicle.entity.js";
-import { PaginationDTO } from "../../use_cases/DTOS/pagination.dto.js";
-import { GetAllUserVehicleDataOutPutDTO } from "../../use_cases/DTOS/get-all-vehicle.dto.js";
-import { GetVehicleOutputDTO } from "../../use_cases/DTOS/get-vehicle-output.dto.js";
+import { Address } from "../../../adress/domain/entities/address.entity.js";
 
-interface IUpdateVehicle {
+export interface IUpdateVehicle {
     model: string,
     brand: string,
     year: number,
     dailyRate: number,
 }
 
+export interface AllVehicleOutPut {
+    vehicles: {
+        vehicle: Vehicle;
+        address: Address | null;
+    }[];
+    total: number;
+}
+
+export interface PaginationDTO {
+    offset: number
+    limit: number
+}
+
+export interface GetVehicleOutPut {
+    vehicle: Vehicle
+    address: Address | null
+}
+
+
+export interface GetAllUserVehicle {
+    vehicles: {
+        vehicle: Vehicle
+        address: Address | null
+    }[]
+}
+
 export interface IVehicleRepository {
+    // repository to user edit your own vehicles
     create(vehicle: Vehicle): Promise<void>
     getUserVehicle(idVehicle: string,): Promise<Vehicle | null>
-    getAllUserVehicle(idUser: string): Promise<Vehicle[]>
+    getAllUserVehicle(idUser: string): Promise<GetAllUserVehicle>
     updateData(idVehicle: string, input: Partial<IUpdateVehicle>): Promise<void>
     delete(idVehicle: string,): Promise<void>
 
@@ -22,9 +47,10 @@ export interface IVehicleRepository {
 
     rentalEnabled(idVehicle: string, isRentalEnabled: boolean): Promise<void>
 
-    getVehicle(id: string): Promise<GetVehicleOutputDTO | null>
-    getAllVehicle(pagination: PaginationDTO): Promise<GetAllUserVehicleDataOutPutDTO[]>
-    getAllVehicleByAdress(city: string, pagination: PaginationDTO): Promise<GetAllUserVehicleDataOutPutDTO[]>
+    // repository public to consult vehicles
+    getVehicle(id: string): Promise<GetVehicleOutPut | null>
+    getAllVehicle(pagination: PaginationDTO): Promise<AllVehicleOutPut>
+    getAllVehicleByAdress(city: string, pagination: PaginationDTO): Promise<AllVehicleOutPut>
 }
 
 export const VEHICLE_REPOSITORY_TOKEN = Symbol("IVehicleRepository"); 
