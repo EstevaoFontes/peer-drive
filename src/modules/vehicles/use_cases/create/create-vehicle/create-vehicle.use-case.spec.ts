@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, type Mocked } from "vitest";
-import { ITokenService } from "../../../core/services/token-service.interface.js";
-import { IVehicleRepository } from "../../domain/repositories/vehicle.repository.js";
-import { vehicleType } from "../../domain/enums/vehicle-types.enum.js";
-import { rentalPurpose } from "../../domain/enums/rental-purpose.enum.js";
+import { ITokenService } from "../../../../core/services/token-service.interface.js";
+import { IVehicleRepository } from "../../../domain/repositories/vehicle.repository.js";
+import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
+import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
 import { CreateVehicleUseCase } from "./create-vehicle.use-case.js";
 
 describe("Test Create Vehicle Use Case", () => {

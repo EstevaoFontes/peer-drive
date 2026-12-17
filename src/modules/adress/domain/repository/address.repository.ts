@@ -1,4 +1,5 @@
 import { Address } from "../entities/address.entity.js";
+import { type ITransactionContext } from "../../../core/services/sequelize-transaction-manager.service.interface.js";
 
 interface UpdateAddres {
     zipcode: string
@@ -11,9 +12,11 @@ interface UpdateAddres {
 }
 
 export interface IAddressRepository {
-    create(address: Address): Promise<void>
+    create(address: Address, transaction?: ITransactionContext): Promise<void>
     update(addressId: string, input: Partial<UpdateAddres>): Promise<void>
     delete(addressId: string): Promise<void>
     getAddress(addressId: string): Promise<Address>
     getAllAddress(): Promise<Address[]>
 }
+
+export const ADDRESS_REPOSITORY_TOKEN = Symbol("IAddressRepository");
