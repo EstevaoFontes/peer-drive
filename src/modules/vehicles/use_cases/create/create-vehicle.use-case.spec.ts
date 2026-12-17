@@ -22,7 +22,8 @@ describe("Test Create Vehicle Use Case", () => {
         year: 2020,
         dailyRate: 200,
         imageUrl: ["img1.jpg", "img2.png"],
-        chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES]
+        chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES],
+        addressId: null
     };
 
     beforeEach(() => {

@@ -1,7 +1,7 @@
-import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
-import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../domain/repositories/vehicle.repository.js";
+import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/services/token-service.interface.js";
+import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../../domain/repositories/vehicle.repository.js";
 import { Inject, Injectable, UnauthorizedException, NotFoundException, ForbiddenException } from "@nestjs/common";
-import { GetVehicleOutPutDTO } from "../DTOS/get-user-vehicles-out-put.dto.js";
+import { vehicleOutPutDTO } from "../../DTOS/getVehicleOutput.dto.js";
 
 
 @Injectable()
@@ -16,7 +16,7 @@ export class GetUserVehicleUseCase {
     ) { }
 
 
-    async execute(token: string, idVehicle: string): Promise<GetVehicleOutPutDTO> {
+    async execute(token: string, idVehicle: string): Promise<vehicleOutPutDTO> {
 
         const payload = await this.tokenService.verify(token);
 
@@ -43,7 +43,8 @@ export class GetUserVehicleUseCase {
             dailyRate: vehicle.dailyRate,
             imageUrl: vehicle.imageUrl.value,
             chosenPurpose: vehicle.chosenPurpose.value,
-            isRentalEnabled: vehicle.isRentalEnabled
+            isRentalEnabled: vehicle.isRentalEnabled,
+            addressId: vehicle.addressId ? vehicle.addressId.value : null
         };
 
 
