@@ -1,5 +1,6 @@
 import { Vehicle } from "../entities/vehicle.entity.js";
 import { Address } from "../../../adress/domain/entities/address.entity.js";
+import { type ITransactionContext } from "../../../core/services/sequelize-transaction-manager.service.interface.js";
 
 export interface IUpdateVehicle {
     model: string,
@@ -36,7 +37,7 @@ export interface GetAllUserVehicle {
 
 export interface IVehicleRepository {
     // repository to user edit your own vehicles
-    create(vehicle: Vehicle): Promise<void>
+    create(vehicle: Vehicle, transaction?: ITransactionContext): Promise<void>
     getUserVehicle(idVehicle: string,): Promise<Vehicle | null>
     getAllUserVehicle(idUser: string): Promise<GetAllUserVehicle>
     updateData(idVehicle: string, input: Partial<IUpdateVehicle>): Promise<void>
