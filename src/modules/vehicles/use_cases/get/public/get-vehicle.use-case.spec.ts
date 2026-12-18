@@ -24,7 +24,7 @@ describe("Test public getter get vehicle", () => {
         brand: "Jeep",
         year: 2020,
         dailyRate: 180,
-        imageUrl: ["img1.png", "img2.jpg"],
+        imageUrl: [{ url: "url1.jpg", publicId: "id2" }, { url: "url2.png", publicId: "id1" }],
         isAvailable: true,
         chosenPurpose: [rentalPurpose.APP_RIDES],
         isRentalEnabled: true,

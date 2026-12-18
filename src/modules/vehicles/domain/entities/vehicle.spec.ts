@@ -16,7 +16,7 @@ describe("Test Vehicle entity.", () => {
         brand: "Ford",
         year: 2014,
         dailyRate: 130,
-        imageUrl: ["url1.jpg", "url2.png"],
+        imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
         addressId: null
     };
@@ -48,7 +48,7 @@ describe("Test Vehicle entity.", () => {
             expect(typeof vehicle.dailyRate).toBe("number");
             expect(vehicle.dailyRate).toEqual(130);
 
-            expect(vehicle.imageUrl.value).toEqual(["url1.jpg", "url2.png"]);
+            expect(vehicle.imageUrl.value).toEqual([{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }]);
             expect(vehicle.imageUrl).toBeInstanceOf(ImagesUrl);
 
             expect(vehicle.chosenPurpose.value).toEqual([rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES]);
@@ -64,7 +64,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 2014,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Owner is required."
@@ -78,7 +78,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 2014,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Invalid vehicle type."
@@ -92,7 +92,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 2014,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Model is required."
@@ -106,7 +106,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "",
                 year: 2014,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Brand is required."
@@ -120,7 +120,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 0,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Invalid vehicle year."
@@ -134,7 +134,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100.20,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Invalid vehicle year."
@@ -162,7 +162,13 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png", "url3.png", "url4.png", "url5.png"],
+                imageUrl: [
+                    { url: "url1.jpg", publicId: "id1" },
+                    { url: "url2.png", publicId: "id2" },
+                    { url: "url3.png", publicId: "id3" },
+                    { url: "url4.png", publicId: "id4" },
+                    { url: "url5.png", publicId: "id5" }
+                ],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Vehicle must have between 1 and 4 valid images."
@@ -176,7 +182,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.docs"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.docs", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.TOUR, rentalPurpose.DELIVERIES],
                 addressId: null,
                 expectedError: "Only JPG and PNG images are allowed."
@@ -190,7 +196,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [],
                 addressId: null,
                 expectedError: "At least one rental purpose must be selected."
@@ -204,7 +210,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: ["Travel" as rentalPurpose],
                 addressId: null,
                 expectedError: "This type of purpose is not accepted."
@@ -218,7 +224,7 @@ describe("Test Vehicle entity.", () => {
                 brand: "Ford",
                 year: 100,
                 dailyRate: 130,
-                imageUrl: ["url1.jpg", "url2.png"],
+                imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
                 chosenPurpose: [rentalPurpose.CONSTRUCTION],
                 addressId: null,
                 expectedError: "This vehicle type does not accept this purpose."
@@ -343,7 +349,7 @@ describe("Test Vehicle entity.", () => {
             brand: "Jeep",
             year: 2020,
             dailyRate: 180,
-            imageUrl: ["image1.jpg", "image2.png"],
+            imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
             isAvailable: false,
             chosenPurpose: [
                 rentalPurpose.APP_RIDES,

@@ -1,3 +1,4 @@
+
 export interface GetVehicleOutPutDTO {
     vehicle: vehicleOutPutDTO
     address: addressOutPut | null
@@ -10,7 +11,7 @@ export interface vehicleOutPutDTO {
     brand: string
     year: number
     dailyRate: number
-    imageUrl: string[]
+    imageUrl: { url: string, publicId: string }[]
     chosenPurpose: string[]
     isRentalEnabled: boolean
     addressId: string | null

@@ -6,6 +6,7 @@ import { UserId } from "../../../../users/domain/value-objects/id-create.value-o
 import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
 import { AddressId } from "../../../../adress/domain/value-object/address-id.value.object.js";
+import { VehicleImage } from "../../../domain/value-objects/images.values.object.js";
 
 
 export interface CreateVehicleDTO {
@@ -14,7 +15,7 @@ export interface CreateVehicleDTO {
     brand: string
     year: number
     dailyRate: number
-    imageUrl: string[]
+    imageUrl: VehicleImage[]
     chosenPurpose: rentalPurpose[]
     addressId: string | null
 }

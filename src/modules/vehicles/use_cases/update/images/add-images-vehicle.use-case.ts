@@ -1,9 +1,10 @@
 import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../../domain/repositories/vehicle.repository.js";
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/services/token-service.interface.js";
 import { ForbiddenException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
+import { type VehicleImage } from "../../../domain/value-objects/images.values.object.js";
 
 export interface IAddImagesDTO {
-    images: string[]
+    images: VehicleImage[]
 }
 
 @Injectable()

@@ -21,7 +21,7 @@ describe("Test Create Vehicle Use Case", () => {
         brand: "Jeep",
         year: 2020,
         dailyRate: 200,
-        imageUrl: ["img1.jpg", "img2.png"],
+        imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES],
         addressId: null
     };
@@ -83,8 +83,8 @@ describe("Test Create Vehicle Use Case", () => {
         vi.mocked(tokenServiceMock.verify).mockResolvedValue(null);
 
         await expect(createVehicleUseCase.execute("valid-token", newVehicle))
-        .rejects
-        .toThrow("Token expired or invalid.");
+            .rejects
+            .toThrow("Token expired or invalid.");
 
         expect(tokenServiceMock.verify).toHaveBeenLastCalledWith("valid-token");
         expect(tokenServiceMock.verify).toHaveBeenCalledTimes(1);
