@@ -28,7 +28,7 @@ describe("Test remove purpose Vehicle Use Case", () => {
         brand: "Jeep",
         year: 2020,
         dailyRate: 180,
-        imageUrl: ["img1.png", "img2.jpg"],
+        imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
         isAvailable: true,
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES, rentalPurpose.TOUR, rentalPurpose.TRIPS],
         isRentalEnabled: true,

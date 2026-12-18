@@ -8,6 +8,7 @@ import { UserId } from "../../../../users/domain/value-objects/id-create.value-o
 import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
 import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
+import { VehicleImage } from "../../../domain/value-objects/images.values.object.js";
 
 export interface CreateVehicleWithAddressDTO {
     vehicle: {
@@ -16,7 +17,7 @@ export interface CreateVehicleWithAddressDTO {
         brand: string
         year: number
         dailyRate: number
-        imageUrl: string[]
+        imageUrl: VehicleImage[]
         chosenPurpose: rentalPurpose[]
     }
     address: {

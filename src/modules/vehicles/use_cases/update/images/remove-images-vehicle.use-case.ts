@@ -3,7 +3,7 @@ import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/servic
 import { ForbiddenException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 
 export interface IRemoveImagesDTO {
-    images: string[]
+    publicIds: string[]
 }
 
 @Injectable()
@@ -35,7 +35,7 @@ export class RemoveImagesVehicleUseCase {
             throw new ForbiddenException("You do not have permission to access this vehicle.");
         }
 
-        vehicle.imageUrl.removeImages(input.images);
+        vehicle.imageUrl.removeImages(input.publicIds);
 
         await this.vehicleRepository.updateImages(vehicle);
     }

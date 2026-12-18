@@ -24,7 +24,7 @@ describe("Test Delete Vehicle Use Case", () => {
         brand: "Jeep",
         year: 2020,
         dailyRate: 180,
-        imageUrl: ["url1.jpg", "url2.png"],
+         imageUrl: [{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }],
         isAvailable: true,
         chosenPurpose: [rentalPurpose.APP_RIDES, rentalPurpose.DELIVERIES],
         isRentalEnabled: true,

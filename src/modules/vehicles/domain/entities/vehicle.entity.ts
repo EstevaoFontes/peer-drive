@@ -3,7 +3,7 @@ import { UserId } from "../../../users/domain/value-objects/id-create.value-obje
 import { vehicleType } from "../enums/vehicle-types.enum.js";
 import { ChonsenPurpose } from "../value-objects/chosen-purpose.value-object.js";
 import { rentalPurpose } from "../enums/rental-purpose.enum.js";
-import { ImagesUrl } from "../value-objects/images.values.object.js";
+import { ImagesUrl, type VehicleImage } from "../value-objects/images.values.object.js";
 import { AddressId } from "../../../adress/domain/value-object/address-id.value.object.js";
 
 
@@ -14,7 +14,7 @@ export interface ICreateVehicle {
     brand: string
     year: number
     dailyRate: number
-    imageUrl: string[]
+    imageUrl: VehicleImage[]
     chosenPurpose: rentalPurpose[]
     addressId: AddressId | null
 }
@@ -27,7 +27,7 @@ interface IVehicleRestored {
     brand: string,
     year: number,
     dailyRate: number,
-    imageUrl: string[],
+    imageUrl: VehicleImage[],
     isAvailable: boolean,
     chosenPurpose: rentalPurpose[],
     isRentalEnabled: boolean

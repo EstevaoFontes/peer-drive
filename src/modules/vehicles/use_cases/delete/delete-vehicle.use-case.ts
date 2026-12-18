@@ -2,7 +2,6 @@ import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../domain/
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../core/services/token-service.interface.js";
 import { ForbiddenException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
 
-
 @Injectable()
 export class DeleteVehicleUseCase {
     constructor(
