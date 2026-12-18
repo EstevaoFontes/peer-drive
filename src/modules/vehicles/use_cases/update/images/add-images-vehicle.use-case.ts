@@ -1,10 +1,11 @@
 import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../../domain/repositories/vehicle.repository.js";
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/services/token-service.interface.js";
+import { type IImageService, IMAGE_SERVICE_TOKEN } from "../../../../core/services/image-service.interface.js";
 import { ForbiddenException, Inject, Injectable, NotFoundException, UnauthorizedException } from "@nestjs/common";
-import { type VehicleImage } from "../../../domain/value-objects/images.values.object.js";
 
 export interface IAddImagesDTO {
-    images: VehicleImage[]
+    buffer: Buffer
+    mimetype: string
 }
 
 @Injectable()
@@ -14,11 +15,14 @@ export class AddImagesVehicleUseCase {
         private readonly vehicleRepository: IVehicleRepository,
 
         @Inject(TOKEN_SERVICE_TOKEN)
-        private readonly tokenService: ITokenService
+        private readonly tokenService: ITokenService,
+
+        @Inject(IMAGE_SERVICE_TOKEN)
+        private readonly imageService: IImageService
     ) { }
 
 
-    async execute(token: string, input: IAddImagesDTO, idVehicle: string): Promise<void> {
+    async execute(token: string, input: IAddImagesDTO[], idVehicle: string): Promise<void> {
 
         const payload = await this.tokenService.verify(token);
 
@@ -36,8 +40,23 @@ export class AddImagesVehicleUseCase {
             throw new ForbiddenException("You do not have permission to access this vehicle.");
         }
 
-        vehicle.imageUrl.addImages(input.images);
+        const uploadImages = await this.imageService.save(input);
 
-        await this.vehicleRepository.updateImages(vehicle);
+        try {
+
+            vehicle.imageUrl.addImages(uploadImages);
+
+            await this.vehicleRepository.updateImages(vehicle);
+
+        } catch (error) {
+
+            try {
+                await this.imageService.remove(uploadImages.map((images) => images.publicId));
+
+            } catch (err) {
+                console.log(err);
+            }
+            throw error;
+        }
     }
 }

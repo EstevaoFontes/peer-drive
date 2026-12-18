@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, type Mocked } from "vitest";
 import { ITokenService } from "../../../../core/services/token-service.interface.js";
 import { IVehicleRepository } from "../../../domain/repositories/vehicle.repository.js";
+import { IImageService } from "../../../../core/services/image-service.interface.js";
 import { RemoveImagesVehicleUseCase } from "./remove-images-vehicle.use-case.js";
 import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
@@ -10,9 +11,11 @@ describe("Test remove images Vehicle Use Case", () => {
 
     type TokenServiceMock = Mocked<ITokenService>;
     type VehicleRepositoryMock = Mocked<IVehicleRepository>;
+    type IImageServiceMock = Mocked<IImageService>;
 
     let tokenServiceMock: TokenServiceMock;
     let vehicleRepositoryMock: VehicleRepositoryMock;
+    let imageServiceMock: IImageServiceMock;
     let removeImagesVehicleUseCase: RemoveImagesVehicleUseCase;
     let vehicle: Vehicle;
 
@@ -62,10 +65,15 @@ describe("Test remove images Vehicle Use Case", () => {
             updatePurpose: vi.fn(),
         };
 
+        imageServiceMock = {
+            save: vi.fn(),
+            remove: vi.fn()
+        };
+
         vehicle = restoreVehicle();
 
 
-        removeImagesVehicleUseCase = new RemoveImagesVehicleUseCase(vehicleRepositoryMock, tokenServiceMock);
+        removeImagesVehicleUseCase = new RemoveImagesVehicleUseCase(vehicleRepositoryMock, tokenServiceMock, imageServiceMock);
     });
 
 
@@ -86,6 +94,9 @@ describe("Test remove images Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.updateImages).toHaveBeenCalledWith(vehicle);
         expect(vehicleRepositoryMock.updateImages).toHaveBeenCalledTimes(1);
 
+        expect(imageServiceMock.remove).toHaveBeenCalledWith(removeImages.publicIds);
+        expect(imageServiceMock.remove).toHaveBeenCalledTimes(1);
+
         expect(vehicle.imageUrl.value).toEqual([{ url: "url2.png", publicId: "id2" }, { url: "url4.png", publicId: "id4" }]);
     });
 
@@ -103,6 +114,8 @@ describe("Test remove images Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.getUserVehicle).not.toHaveBeenCalled();
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
+
+        expect(imageServiceMock.remove).not.toHaveBeenCalled();
 
         expect(vehicle.imageUrl.value).toEqual([
             { url: "url1.jpg", publicId: "id1" },
@@ -131,6 +144,8 @@ describe("Test remove images Vehicle Use Case", () => {
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
+        expect(imageServiceMock.remove).not.toHaveBeenCalled();
+
         expect(vehicle.imageUrl.value).toEqual([
             { url: "url1.jpg", publicId: "id1" },
             { url: "url2.png", publicId: "id2" },
@@ -157,6 +172,8 @@ describe("Test remove images Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
+
+        expect(imageServiceMock.remove).not.toHaveBeenCalled();
 
         expect(vehicle.imageUrl.value).toEqual([
             { url: "url1.jpg", publicId: "id1" },
@@ -186,6 +203,8 @@ describe("Test remove images Vehicle Use Case", () => {
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
+        expect(imageServiceMock.remove).not.toHaveBeenCalled();
+
         expect(vehicle.imageUrl.value).toEqual([
             { url: "url1.jpg", publicId: "id1" },
             { url: "url2.png", publicId: "id2" },
@@ -213,6 +232,8 @@ describe("Test remove images Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
+
+        expect(imageServiceMock.remove).not.toHaveBeenCalled();
 
         expect(vehicle.imageUrl.value).toEqual([
             { url: "url1.jpg", publicId: "id1" },
