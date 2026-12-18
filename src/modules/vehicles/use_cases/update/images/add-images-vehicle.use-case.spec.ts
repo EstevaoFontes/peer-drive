@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, type Mocked } from "vitest";
 import { ITokenService } from "../../../../core/services/token-service.interface.js";
 import { IVehicleRepository } from "../../../domain/repositories/vehicle.repository.js";
+import { IImageService } from "../../../../core/services/image-service.interface.js";
 import { AddImagesVehicleUseCase } from "./add-images-vehicle.use-case.js";
 import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
@@ -10,15 +11,35 @@ describe("Test add images Vehicle Use Case", () => {
 
     type TokenServiceMock = Mocked<ITokenService>;
     type VehicleRepositoryMock = Mocked<IVehicleRepository>;
+    type IImageServiceMock = Mocked<IImageService>;
 
     let tokenServiceMock: TokenServiceMock;
     let vehicleRepositoryMock: VehicleRepositoryMock;
+    let imageServiceMock: IImageServiceMock;
     let addImagesVehicleUseCase: AddImagesVehicleUseCase;
     let vehicle: Vehicle;
 
-    const updateImages = {
-        images: [{ url: "img3.png", publicId: "image-id3" }, { url: "img4.jpg", publicId: "image-id4" }]
-    };
+    const updateImages = [
+        {
+            buffer: Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+            mimetype: "image.png"
+        },
+        {
+            buffer: Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+            mimetype: "image.jpg"
+        }
+    ];
+
+    const updateImages2 = [
+        {
+            buffer: Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+            mimetype: "image.png"
+        },
+        {
+            buffer: Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+            mimetype: "image.jpg"
+        }
+    ];
 
     const restoreVehicle = () => Vehicle.restore({
         id: "vehicle-id",
@@ -57,10 +78,15 @@ describe("Test add images Vehicle Use Case", () => {
             updatePurpose: vi.fn(),
         };
 
+        imageServiceMock = {
+            save: vi.fn(),
+            remove: vi.fn()
+        };
+
         vehicle = restoreVehicle();
 
 
-        addImagesVehicleUseCase = new AddImagesVehicleUseCase(vehicleRepositoryMock, tokenServiceMock);
+        addImagesVehicleUseCase = new AddImagesVehicleUseCase(vehicleRepositoryMock, tokenServiceMock, imageServiceMock);
     });
 
 
@@ -70,10 +96,18 @@ describe("Test add images Vehicle Use Case", () => {
 
         vi.mocked(vehicleRepositoryMock.getUserVehicle).mockResolvedValue(vehicle);
 
+        vi.mocked(imageServiceMock.save).mockResolvedValue([
+            { url: "img3.png", publicId: "image-id3" },
+            { url: "img4.jpg", publicId: "image-id4" }
+        ]);
+
         await addImagesVehicleUseCase.execute("user-token", updateImages, "vehicle-id");
 
         expect(tokenServiceMock.verify).toHaveBeenCalledWith("user-token");
         expect(tokenServiceMock.verify).toHaveBeenCalledTimes(1);
+
+        expect(imageServiceMock.save).toHaveBeenCalledWith(updateImages);
+        expect(imageServiceMock.save).toHaveBeenCalledOnce();
 
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledWith("vehicle-id");
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
@@ -103,10 +137,23 @@ describe("Test add images Vehicle Use Case", () => {
         expect(tokenServiceMock.verify).toHaveBeenCalledTimes(1);
 
         expect(vehicleRepositoryMock.getUserVehicle).not.toHaveBeenCalled();
+        expect(imageServiceMock.save).not.toHaveBeenCalled();
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
-        expect(vehicle.imageUrl.value).toEqual([{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }]);
+        expect(vehicle.imageUrl.value).toEqual(
+            [
+                {
+                    url: "url1.jpg",
+                    publicId: "image-id2"
+
+                },
+                {
+                    url: "url2.png",
+                    publicId: "image-id1"
+                }
+            ]
+        );
     });
 
     it("Should throw error if vehicle not find.", async () => {
@@ -125,10 +172,21 @@ describe("Test add images Vehicle Use Case", () => {
 
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledWith("vehicle-id");
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
-
+        expect(imageServiceMock.save).not.toHaveBeenCalled();
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
-        expect(vehicle.imageUrl.value).toEqual([{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }]);
+        expect(vehicle.imageUrl.value).toEqual(
+            [
+                {
+                    url: "url1.jpg",
+                    publicId: "image-id2"
+                },
+                {
+                    url: "url2.png",
+                    publicId: "image-id1"
+                }
+            ]
+        );
     });
 
     it("Should throw error if owner id is different to user id in token.", async () => {
@@ -148,9 +206,21 @@ describe("Test add images Vehicle Use Case", () => {
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledWith("vehicle-id");
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
 
+        expect(imageServiceMock.save).not.toHaveBeenCalled();
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
-        expect(vehicle.imageUrl.value).toEqual([{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }]);
+        expect(vehicle.imageUrl.value).toEqual(
+            [
+                {
+                    url: "url1.jpg",
+                    publicId: "image-id2"
+                },
+                {
+                    url: "url2.png",
+                    publicId: "image-id1"
+                }
+            ]
+        );
     });
 
 
@@ -158,9 +228,14 @@ describe("Test add images Vehicle Use Case", () => {
 
         vi.mocked(tokenServiceMock.verify).mockResolvedValue({ userID: "id-user", email: "teste@gmail.com" });
 
+        vi.mocked(imageServiceMock.save).mockResolvedValue([
+            { url: "img3.png", publicId: "image-id3" },
+            { url: "img4.xml", publicId: "image-id4" }
+        ]);
+
         vi.mocked(vehicleRepositoryMock.getUserVehicle).mockResolvedValue(vehicle);
 
-        await expect(addImagesVehicleUseCase.execute("user-token", { images: [{ url: "img5.xml", publicId: "id5" }] }, "vehicle-id"))
+        await expect(addImagesVehicleUseCase.execute("user-token", updateImages, "vehicle-id"))
             .rejects
             .toThrow("Only JPG and PNG images are allowed.");
 
@@ -170,6 +245,9 @@ describe("Test add images Vehicle Use Case", () => {
 
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledWith("vehicle-id");
         expect(vehicleRepositoryMock.getUserVehicle).toHaveBeenCalledTimes(1);
+
+        expect(imageServiceMock.save).toHaveBeenCalledOnce();
+        expect(imageServiceMock.save).toHaveBeenCalledWith(updateImages);
 
         expect(vehicleRepositoryMock.updateImages).not.toHaveBeenCalled();
 
@@ -181,28 +259,16 @@ describe("Test add images Vehicle Use Case", () => {
 
         vi.mocked(tokenServiceMock.verify).mockResolvedValue({ userID: "id-user", email: "teste@gmail.com" });
 
+        vi.mocked(imageServiceMock.save).mockResolvedValue([
+            { url: "img3.png", publicId: "image-id3" },
+            { url: "img4.jpg", publicId: "image-id4" },
+            { url: "img5.jpg", publicId: "image-id5" },
+            { url: "img6.jpg", publicId: "image-id6" }
+        ]);
+
         vi.mocked(vehicleRepositoryMock.getUserVehicle).mockResolvedValue(vehicle);
 
-        await expect(addImagesVehicleUseCase.execute("user-token", {
-            images: [
-                {
-                    url: "url3.jpg",
-                    publicId: "image-id3"
-                },
-                {
-                    url: "url4.png",
-                    publicId: "image-id4"
-                },
-                {
-                    url: "url5.png",
-                    publicId: "image-id5"
-                },
-                {
-                    url: "url6.png",
-                    publicId: "image-id6"
-                }
-            ]
-        }, "vehicle-id"))
+        await expect(addImagesVehicleUseCase.execute("user-token", [...updateImages, ...updateImages2], "vehicle-id"))
             .rejects
             .toThrow("The number of images exceeds the limit; please delete some.");
 
@@ -217,5 +283,4 @@ describe("Test add images Vehicle Use Case", () => {
 
         expect(vehicle.imageUrl.value).toEqual([{ url: "url1.jpg", publicId: "image-id2" }, { url: "url2.png", publicId: "image-id1" }]);
     });
-
 });

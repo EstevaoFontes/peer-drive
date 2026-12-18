@@ -2,13 +2,14 @@ import { type IVehicleRepository, VEHICLE_REPOSITORY_TOKEN } from "../../../doma
 import { type IAddressRepository, ADDRESS_REPOSITORY_TOKEN } from "../../../../adress/domain/repository/address.repository.js";
 import { type ITokenService, TOKEN_SERVICE_TOKEN } from "../../../../core/services/token-service.interface.js";
 import { type ITransactionManager, TRANSACTION_MANAGER_TOKEN } from "../../../../core/services/sequelize-transaction-manager.service.interface.js";
+import { type IImageService, IMAGE_SERVICE_TOKEN } from "../../../../core/services/image-service.interface.js";
 import { Address } from "../../../../adress/domain/entities/address.entity.js";
 import { Vehicle } from "../../../domain/entities/vehicle.entity.js";
 import { UserId } from "../../../../users/domain/value-objects/id-create.value-objects.js";
-import { Inject, Injectable, UnauthorizedException } from "@nestjs/common";
+import { Inject, Injectable, UnauthorizedException, InternalServerErrorException } from "@nestjs/common";
 import { vehicleType } from "../../../domain/enums/vehicle-types.enum.js";
 import { rentalPurpose } from "../../../domain/enums/rental-purpose.enum.js";
-import { VehicleImage } from "../../../domain/value-objects/images.values.object.js";
+
 
 export interface CreateVehicleWithAddressDTO {
     vehicle: {
@@ -17,7 +18,7 @@ export interface CreateVehicleWithAddressDTO {
         brand: string
         year: number
         dailyRate: number
-        imageUrl: VehicleImage[]
+        imageUrl: { buffer: Buffer, mimetype: string }[]
         chosenPurpose: rentalPurpose[]
     }
     address: {
@@ -45,7 +46,10 @@ export class CreateVehicleWithAddressUseCase {
         private readonly tokenService: ITokenService,
 
         @Inject(TRANSACTION_MANAGER_TOKEN)
-        private readonly transactionManager: ITransactionManager
+        private readonly transactionManager: ITransactionManager,
+
+        @Inject(IMAGE_SERVICE_TOKEN)
+        private readonly imageService: IImageService
     ) { }
 
     async execute(token: string, input: CreateVehicleWithAddressDTO): Promise<void> {
@@ -58,17 +62,43 @@ export class CreateVehicleWithAddressUseCase {
 
         const newAddress = Address.create(input.address);
 
-        const newVehicle = Vehicle.createVehicle({
-            ...input.vehicle,
-            ownerId: new UserId(payload.userID),
-            addressId: newAddress.id
-        });
+        const uploadImages = await this.imageService.save(input.vehicle.imageUrl);
 
-        await this.transactionManager.run(async (transaction) => {
+        try {
 
-            await this.addressRepository.create(newAddress, transaction);
-            await this.vehicleRepository.create(newVehicle, transaction);
+            for (const image of uploadImages) {
+                if (!image.url || !image.publicId) {
+                    throw new InternalServerErrorException("An error occurred, please try again later.");
+                }
+            }
 
-        });
+            if (input.vehicle.imageUrl.length !== uploadImages.length) {
+                throw new InternalServerErrorException("An error occurred, please try again later.");
+            }
+
+            const newVehicle = Vehicle.createVehicle({
+                ...input.vehicle,
+                imageUrl: uploadImages,
+                ownerId: new UserId(payload.userID),
+                addressId: newAddress.id
+            });
+
+            await this.transactionManager.run(async (transaction) => {
+
+                await this.addressRepository.create(newAddress, transaction);
+                await this.vehicleRepository.create(newVehicle, transaction);
+
+            });
+
+        } catch (error) {
+            try {
+                await this.imageService.remove(uploadImages.map((images) => images.publicId));
+
+            } catch (err) {
+                console.log(err);
+            }
+
+            throw error;
+        }
     }
 }

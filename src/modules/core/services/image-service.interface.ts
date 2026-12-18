@@ -10,7 +10,7 @@ interface UploadedImages{
 
 export interface IImageService {
     save(input: ImageInput[]): Promise<UploadedImages[]>
-    remove(publicId: string[]): Promise<void>
+    remove(publicId: string[]): Promise<boolean>
 }
 
 export const IMAGE_SERVICE_TOKEN = Symbol("IImageService");
